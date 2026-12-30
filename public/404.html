@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting...</title>
+  </head>
+  <body>
+    <script>
+      const projectBase = "/DevKnowledge";
+      const pathname = window.location.pathname
+        .replace(projectBase, "")
+        .replace(/^\/+/, "");
+      const query = window.location.search;
+
+      window.location.replace(
+        `${projectBase}/#/${pathname}${query}`
+      );
+    </script>
+  </body>
+</html>
