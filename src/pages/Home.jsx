@@ -37,7 +37,7 @@ function Home() {
           <div className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-3 shadow-2xl shadow-slate-900/10 dark:border-white/10 dark:bg-white/[0.04]">
             <img
               className="aspect-[4/5] w-full rounded-[1.45rem] object-cover object-center"
-              src={`${import.meta.env.BASE_URL}images/tushar-profile.jpg`}
+              src="/images/tushar-profile.jpg"
               alt="Tushar Keshari"
             />
           </div>
