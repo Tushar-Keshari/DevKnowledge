@@ -2,10 +2,13 @@ import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import "katex/dist/katex.min.css";
 import "highlight.js/styles/github-dark.css";
 
-const rendererPlugins = [remarkGfm];
-const rehypePlugins = [rehypeHighlight];
+const rendererPlugins = [remarkGfm, remarkMath];
+const rehypePlugins = [rehypeHighlight, rehypeKatex];
 const implementationMarker = "<!-- implementation-tabs -->";
 
 function headingText(children) {
@@ -48,6 +51,14 @@ function MarkdownElements({ content }) {
           <ol className="mb-5 list-decimal pl-6 marker:text-blue-500">{children}</ol>
         ),
         li: ({ children }) => <li className="mb-2 pl-1">{children}</li>,
+        img: ({ src, alt }) => (
+          <img
+            src={src}
+            alt={alt}
+            className="my-6 h-auto max-w-full rounded-lg border border-slate-200 bg-white object-contain dark:border-white/10"
+            loading="lazy"
+          />
+        ),
         table: ({ children }) => (
           <div className="my-6 overflow-x-auto rounded-lg border border-slate-200 dark:border-white/10">
             <table className="w-full border-collapse text-sm">{children}</table>
