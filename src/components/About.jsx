@@ -89,13 +89,13 @@ function About() {
           <div className="relative overflow-hidden rounded-4xl border border-white/70 bg-slate-100 shadow-2xl shadow-slate-900/15 dark:border-white/10 dark:bg-white/5">
             <img
               className="aspect-4/5 w-full object-cover object-center"
-              src="/images/tushar-profile.jpg"
+              src={`${import.meta.env.BASE_URL}images/tushar-profile.jpg`}
               alt="Tushar standing outside the Department of Electronics Engineering"
             />
           </div>
           <img
             className="absolute bottom-0 -right-2 aspect-16/10 w-[58%] rounded-2xl border-4 border-white object-cover shadow-xl dark:border-[#090e1a] sm:right-[-18px]"
-            src="/images/graduation.jpg"
+            src={`${import.meta.env.BASE_URL}images/graduation.jpg`}
             alt="Tushar at the 21st convocation ceremony"
           />
         </div>
