@@ -308,14 +308,15 @@ l0,-`+(t+144)+`c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
 `,inConstruct:`mathFlowMeta`},{character:`$`,after:t?void 0:`\\$`,inConstruct:`phrasing`},{character:`$`,inConstruct:`mathFlowMeta`},{atBreak:!0,character:`$`,after:`\\$`}],handlers:{math:function(e,t,n,r){let i=e.value||``,a=n.createTracker(r),o=`$`.repeat(Math.max(wm(i,`$`)+1,2)),s=n.enter(`mathFlow`),c=a.move(o);if(e.meta){let t=n.enter(`mathFlowMeta`);c+=a.move(n.safe(e.meta,{after:`
 `,before:c,encode:[`$`],...a.current()})),t()}return c+=a.move(`
 `),i&&(c+=a.move(i+`
-`)),c+=a.move(o),s(),c},inlineMath:n}};function n(e,n,r){let i=e.value||``,a=1;for(t||a++;RegExp(`(^|[^$])`+`\\$`.repeat(a)+`([^$]|$)`).test(i);)a++;let o=`$`.repeat(a);/[^ \r\n]/.test(i)&&(/^[ \r\n]/.test(i)&&/[ \r\n]$/.test(i)||/^\$|\$$/.test(i))&&(i=` `+i+` `);let s=-1;for(;++s<r.unsafe.length;){let e=r.unsafe[s];if(!e.atBreak)continue;let t=r.compilePattern(e),n;for(;n=t.exec(i);){let e=n.index;i.codePointAt(e)===10&&i.codePointAt(e-1)===13&&e--,i=i.slice(0,e)+` `+i.slice(n.index+1)}}return o+i+o}}(n))}],yC=[function(e){let t=e||dy,n=t.aliases,r=t.detect||!1,i=t.languages||sy,a=t.plainText,o=t.prefix,s=t.subset,c=`hljs`,l=function(e){let t=cy.newInstance();return e&&i(e),{highlight:n,highlightAuto:function(e,i){let a=(i||ly).subset||r(),o=-1,s=0,c;for(;++o<a.length;){let r=a[o];if(!t.getLanguage(r))continue;let l=n(r,e,i);l.data&&l.data.relevance!==void 0&&l.data.relevance>s&&(s=l.data.relevance,c=l)}return c||{type:`root`,children:[],data:{language:void 0,relevance:s}}},listLanguages:r,register:i,registerAlias:function(e,n){if(typeof e==`string`)t.registerAliases(typeof n==`string`?n:[...n],{languageName:e});else{let n;for(n in e)if(Object.hasOwn(e,n)){let r=e[n];t.registerAliases(typeof r==`string`?r:[...r],{languageName:n})}}},registered:function(e){return!!t.getLanguage(e)}};function n(e,n,r){let i=r||ly,a=typeof i.prefix==`string`?i.prefix:`hljs-`;if(!t.getLanguage(e))throw Error("Unknown language: `"+e+"` is not registered");t.configure({__emitter:uy,classPrefix:a});let o=t.highlight(n,{ignoreIllegals:!0,language:e});if(o.errorRaised)throw Error("Could not highlight with `Highlight.js`",{cause:o.errorRaised});let s=o._emitter.root,c=s.data;return c.language=o.language,c.relevance=o.relevance,s}function r(){return t.listLanguages()}function i(e,n){if(typeof e==`string`)t.registerLanguage(e,n);else{let n;for(n in e)Object.hasOwn(e,n)&&t.registerLanguage(n,e[n])}}}(i);if(n&&l.registerAlias(n),o){let e=o.indexOf(`-`);c=e===-1?o:o.slice(0,e)}return function(e,t){ef(e,`element`,function(e,n,i){if(e.tagName!==`code`||!i||i.type!==`element`||i.tagName!==`pre`)return;let u=function(e){let t=e.properties.className,n=-1,r;if(Array.isArray(t)){for(;++n<t.length;){let e=String(t[n]);if(e===`no-highlight`||e===`nohighlight`)return!1;!r&&e.slice(0,5)===`lang-`&&(r=e.slice(5)),!r&&e.slice(0,9)===`language-`&&(r=e.slice(9))}return r}}(e);if(u===!1||!u&&!r||u&&a&&a.includes(u))return;Array.isArray(e.properties.className)||(e.properties.className=[]),e.properties.className.includes(c)||e.properties.className.unshift(c);let d=a1(e,{whitespace:`pre`}),f;try{f=u?l.highlight(u,d,{prefix:o}):l.highlightAuto(d,{prefix:o,subset:s})}catch(n){let r=n;if(u&&/Unknown language/.test(r.message)){t.message("Cannot highlight as `"+u+"`, it’s not registered",{ancestors:[i,e],cause:r,place:e.position,ruleId:`missing-language`,source:`rehype-highlight`});return}throw r}!u&&f.data&&f.data.language&&e.properties.className.push(`language-`+f.data.language),f.children.length>0&&(e.children=f.children)})}},function(e){let t=e||gC;return function(e,n){Td(e,`element`,function(e,r){let i=Array.isArray(e.properties.className)?e.properties.className:_C,a=i.includes(`language-math`),o=i.includes(`math-display`),s=i.includes(`math-inline`),c=o;if(!a&&!o&&!s)return;let l=r[r.length-1],u=e;if(e.tagName===`code`&&a&&l&&l.type===`element`&&l.tagName===`pre`&&(u=l,l=r[r.length-2],c=!0),!l)return;let d=a1(u,{whitespace:`pre`}),f;try{f=hC.renderToString(d,{...t,displayMode:c,throwOnError:!0})}catch(i){let a=i,o=a.name.toLowerCase();n.message(`Could not render math with KaTeX`,{ancestors:[...r,e],cause:a,place:e.position,ruleId:o,source:`rehype-katex`});try{f=hC.renderToString(d,{...t,displayMode:c,strict:`ignore`,throwOnError:!1})}catch{f=[{type:`element`,tagName:`span`,properties:{className:[`katex-error`],style:`color:`+(t.errorColor||`#cc0000`),title:String(i)},children:[{type:`text`,value:d}]}]}}typeof f==`string`&&(f=function(e,t){return function(e,t){return Ey(e,{})||{type:`root`,children:[]}}(t?.fragment?function(e){let t=document.createElement(`template`);return t.innerHTML=e,t.content}(e):o2.parseFromString(e,`text/html`))}(f,{fragment:!0}).children);let p=l.children.indexOf(u);return l.children.splice(p,1,...f),wd})}}];function bC({content:e}){return L.jsx(up,{remarkPlugins:vC,rehypePlugins:yC,components:{h2:({children:e})=>L.jsx(`h2`,{id:function(e){return function(e){return String(e).replace(/\s+/g,` `).trim()}(e).toLowerCase().replace(/[^a-z0-9]+/g,`-`).replace(/(^-|-$)/g,``)}(e),className:`mb-4 mt-11 scroll-mt-24 text-[27px] font-bold tracking-tight text-slate-950 first:mt-0 dark:text-white`,children:e}),p:({children:e})=>L.jsx(`p`,{className:`mb-5 leading-7 text-slate-600 dark:text-slate-300`,children:e}),strong:({children:e})=>L.jsx(`strong`,{className:`font-bold text-slate-900 dark:text-slate-100`,children:e}),blockquote:({children:e})=>L.jsx(`blockquote`,{className:`my-6 rounded-lg border border-blue-200 border-l-[3px] border-l-blue-500 bg-blue-50 px-5 py-4 text-slate-700 dark:border-blue-500/20 dark:border-l-blue-400 dark:bg-blue-500/10 dark:text-slate-200`,children:e}),ul:({children:e})=>L.jsx(`ul`,{className:`mb-5 list-disc pl-6 marker:text-blue-500`,children:e}),ol:({children:e})=>L.jsx(`ol`,{className:`mb-5 list-decimal pl-6 marker:text-blue-500`,children:e}),li:({children:e})=>L.jsx(`li`,{className:`mb-2 pl-1`,children:e}),img:({src:e,alt:t})=>L.jsx(`img`,{src:e,alt:t,className:`my-6 h-auto max-w-full rounded-lg border border-slate-200 bg-white object-contain dark:border-white/10`,loading:`lazy`}),table:({children:e})=>L.jsx(`div`,{className:`my-6 overflow-x-auto rounded-lg border border-slate-200 dark:border-white/10`,children:L.jsx(`table`,{className:`w-full border-collapse text-sm`,children:e})}),th:({children:e})=>L.jsx(`th`,{className:`border-b border-slate-200 bg-slate-100 px-4 py-3 text-left font-bold text-slate-900 dark:border-white/10 dark:bg-white/5 dark:text-slate-100`,children:e}),td:({children:e})=>L.jsx(`td`,{className:`border-b border-slate-200 px-4 py-3 text-left last:border-b-0 dark:border-white/10`,children:e}),pre:({children:e})=>L.jsx(`pre`,{className:`my-6 overflow-x-auto rounded-lg border border-slate-700 bg-[#0d1117] shadow-lg`,children:e}),code:({className:e,children:t})=>e?L.jsx(`code`,{className:`${e} block p-5 font-mono text-sm leading-6 text-slate-100`,children:t}):L.jsx(`code`,{className:`rounded bg-slate-100 px-1.5 py-0.5 font-mono text-sm text-slate-900 dark:bg-white/10 dark:text-slate-100`,children:t})},children:e})}function xC({implementations:e}){let[t,n]=v.useState(e[0].language),r=e.find(e=>e.language===t)??e[0];return L.jsxs(`div`,{className:`my-5 flex h-[340px] flex-col overflow-hidden rounded-lg border border-slate-700 bg-[#0d1117] shadow-lg`,children:[L.jsx(`div`,{className:`flex shrink-0 gap-1 border-b border-slate-700 bg-[#161b22] p-1.5`,role:`tablist`,"aria-label":`Implementation language`,children:e.map(({language:e,label:r})=>L.jsx(`button`,{type:`button`,role:`tab`,"aria-selected":t===e,className:`rounded-md px-3.5 py-1.5 text-sm font-bold transition ${t===e?`bg-blue-600 text-white`:`text-slate-400 hover:text-slate-100`}`,onClick:()=>n(e),children:r},e))}),L.jsx(`div`,{className:`min-h-0 flex-1 overflow-auto`,role:`tabpanel`,children:L.jsx(up,{remarkPlugins:vC,rehypePlugins:yC,components:{pre:({children:e})=>L.jsx(`pre`,{className:`m-0 w-max min-w-full`,children:e}),code:({className:e,children:t})=>L.jsx(`code`,{className:`${e||``} block w-max min-w-full whitespace-pre p-5 font-mono text-sm leading-6 text-slate-100`,children:t})},children:`\`\`\`${r.language}
+`)),c+=a.move(o),s(),c},inlineMath:n}};function n(e,n,r){let i=e.value||``,a=1;for(t||a++;RegExp(`(^|[^$])`+`\\$`.repeat(a)+`([^$]|$)`).test(i);)a++;let o=`$`.repeat(a);/[^ \r\n]/.test(i)&&(/^[ \r\n]/.test(i)&&/[ \r\n]$/.test(i)||/^\$|\$$/.test(i))&&(i=` `+i+` `);let s=-1;for(;++s<r.unsafe.length;){let e=r.unsafe[s];if(!e.atBreak)continue;let t=r.compilePattern(e),n;for(;n=t.exec(i);){let e=n.index;i.codePointAt(e)===10&&i.codePointAt(e-1)===13&&e--,i=i.slice(0,e)+` `+i.slice(n.index+1)}}return o+i+o}}(n))}],yC=[function(e){let t=e||dy,n=t.aliases,r=t.detect||!1,i=t.languages||sy,a=t.plainText,o=t.prefix,s=t.subset,c=`hljs`,l=function(e){let t=cy.newInstance();return e&&i(e),{highlight:n,highlightAuto:function(e,i){let a=(i||ly).subset||r(),o=-1,s=0,c;for(;++o<a.length;){let r=a[o];if(!t.getLanguage(r))continue;let l=n(r,e,i);l.data&&l.data.relevance!==void 0&&l.data.relevance>s&&(s=l.data.relevance,c=l)}return c||{type:`root`,children:[],data:{language:void 0,relevance:s}}},listLanguages:r,register:i,registerAlias:function(e,n){if(typeof e==`string`)t.registerAliases(typeof n==`string`?n:[...n],{languageName:e});else{let n;for(n in e)if(Object.hasOwn(e,n)){let r=e[n];t.registerAliases(typeof r==`string`?r:[...r],{languageName:n})}}},registered:function(e){return!!t.getLanguage(e)}};function n(e,n,r){let i=r||ly,a=typeof i.prefix==`string`?i.prefix:`hljs-`;if(!t.getLanguage(e))throw Error("Unknown language: `"+e+"` is not registered");t.configure({__emitter:uy,classPrefix:a});let o=t.highlight(n,{ignoreIllegals:!0,language:e});if(o.errorRaised)throw Error("Could not highlight with `Highlight.js`",{cause:o.errorRaised});let s=o._emitter.root,c=s.data;return c.language=o.language,c.relevance=o.relevance,s}function r(){return t.listLanguages()}function i(e,n){if(typeof e==`string`)t.registerLanguage(e,n);else{let n;for(n in e)Object.hasOwn(e,n)&&t.registerLanguage(n,e[n])}}}(i);if(n&&l.registerAlias(n),o){let e=o.indexOf(`-`);c=e===-1?o:o.slice(0,e)}return function(e,t){ef(e,`element`,function(e,n,i){if(e.tagName!==`code`||!i||i.type!==`element`||i.tagName!==`pre`)return;let u=function(e){let t=e.properties.className,n=-1,r;if(Array.isArray(t)){for(;++n<t.length;){let e=String(t[n]);if(e===`no-highlight`||e===`nohighlight`)return!1;!r&&e.slice(0,5)===`lang-`&&(r=e.slice(5)),!r&&e.slice(0,9)===`language-`&&(r=e.slice(9))}return r}}(e);if(u===!1||!u&&!r||u&&a&&a.includes(u))return;Array.isArray(e.properties.className)||(e.properties.className=[]),e.properties.className.includes(c)||e.properties.className.unshift(c);let d=a1(e,{whitespace:`pre`}),f;try{f=u?l.highlight(u,d,{prefix:o}):l.highlightAuto(d,{prefix:o,subset:s})}catch(n){let r=n;if(u&&/Unknown language/.test(r.message)){t.message("Cannot highlight as `"+u+"`, it’s not registered",{ancestors:[i,e],cause:r,place:e.position,ruleId:`missing-language`,source:`rehype-highlight`});return}throw r}!u&&f.data&&f.data.language&&e.properties.className.push(`language-`+f.data.language),f.children.length>0&&(e.children=f.children)})}},function(e){let t=e||gC;return function(e,n){Td(e,`element`,function(e,r){let i=Array.isArray(e.properties.className)?e.properties.className:_C,a=i.includes(`language-math`),o=i.includes(`math-display`),s=i.includes(`math-inline`),c=o;if(!a&&!o&&!s)return;let l=r[r.length-1],u=e;if(e.tagName===`code`&&a&&l&&l.type===`element`&&l.tagName===`pre`&&(u=l,l=r[r.length-2],c=!0),!l)return;let d=a1(u,{whitespace:`pre`}),f;try{f=hC.renderToString(d,{...t,displayMode:c,throwOnError:!0})}catch(i){let a=i,o=a.name.toLowerCase();n.message(`Could not render math with KaTeX`,{ancestors:[...r,e],cause:a,place:e.position,ruleId:o,source:`rehype-katex`});try{f=hC.renderToString(d,{...t,displayMode:c,strict:`ignore`,throwOnError:!1})}catch{f=[{type:`element`,tagName:`span`,properties:{className:[`katex-error`],style:`color:`+(t.errorColor||`#cc0000`),title:String(i)},children:[{type:`text`,value:d}]}]}}typeof f==`string`&&(f=function(e,t){return function(e,t){return Ey(e,{})||{type:`root`,children:[]}}(t?.fragment?function(e){let t=document.createElement(`template`);return t.innerHTML=e,t.content}(e):o2.parseFromString(e,`text/html`))}(f,{fragment:!0}).children);let p=l.children.indexOf(u);return l.children.splice(p,1,...f),wd})}}],bC={cap:{title:`CAP trade-off during a partition`,steps:[[`Partition`,`A network link separates the replicas`,`blue`],[`Consistency`,`Reject writes or route reads to the majority`,`amber`],[`Availability`,`Serve limited results from the reachable side`,`violet`],[`Recovery`,`Reconcile and restore a single correct state`,`emerald`]]},raft:{title:`Raft consensus round`,steps:[[`Follower`,`A replica waits for a valid leader heartbeat`,`blue`],[`Candidate`,`The follower starts an election`,`amber`],[`Leader`,`A majority grants the node leadership`,`violet`],[`Replicate`,`Entries reach replicas and are committed`,`emerald`]]},mvcc:{title:`MVCC snapshot isolation`,steps:[[`Snapshot`,`Reader sees committed versions only`,`blue`],[`Update`,`Writer creates a new row version`,`amber`],[`Isolation`,`Old transactions keep reading the old version`,`violet`],[`Cleanup`,`Vacuum removes versions no reader needs`,`emerald`]]},saga:{title:`Saga with compensating action`,steps:[[`Reserve`,`Inventory reservation succeeds`,`blue`],[`Payment`,`Payment service rejects the charge`,`rose`],[`Detect`,`The orchestrator records the failure`,`amber`],[`Compensate`,`The inventory reservation is reversed`,`emerald`]]},cqrs:{title:`CQRS command and query flow`,steps:[[`Command`,`A client submits an intent`,`blue`],[`Write model`,`The domain validates and stores changes`,`amber`],[`Event`,`A projection update is published`,`violet`],[`Read model`,`Queries use the optimized view`,`emerald`]]},"vector-clock":{title:`Vector clock conflict detection`,steps:[[`A writes`,`A updates data and increments [A]`,`blue`],[`B writes`,`B updates independently and increments [B]`,`amber`],[`Merge`,`The replica combines both histories`,`violet`],[`Conflict`,`Concurrent vectors reveal competing versions`,`rose`]]}},xC={blue:`border-blue-400 bg-blue-500/15 text-blue-700 dark:text-blue-300`,amber:`border-amber-400 bg-amber-500/15 text-amber-700 dark:text-amber-300`,violet:`border-violet-400 bg-violet-500/15 text-violet-700 dark:text-violet-300`,emerald:`border-emerald-400 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300`,rose:`border-rose-400 bg-rose-500/15 text-rose-700 dark:text-rose-300`};function SC({lessonKey:e}){let t=bC[e],[n,r]=v.useState(0),[i,a]=v.useState(!1);return v.useEffect(()=>{if(i||!t)return;let e=window.setInterval(()=>{r(e=>(e+1)%t.steps.length)},1800);return()=>window.clearInterval(e)},[t,i]),t?L.jsxs(`div`,{className:`my-7 overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 text-slate-100 shadow-xl dark:border-white/10`,children:[L.jsxs(`div`,{className:`flex items-center justify-between border-b border-white/10 px-5 py-4`,children:[L.jsx(`h3`,{className:`text-sm font-bold tracking-wide text-white`,children:t.title}),L.jsx(`button`,{type:`button`,className:`rounded-lg border border-white/15 px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:border-blue-400 hover:text-white`,onClick:()=>a(e=>!e),children:i?`Resume`:`Pause`})]}),L.jsx(`div`,{className:`grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4`,children:t.steps.map(([e,t,i],a)=>L.jsxs(`button`,{type:`button`,"aria-current":n===a?`step`:void 0,onClick:()=>r(a),className:`min-h-32 rounded-xl border p-4 text-left transition-all duration-500 ${n===a?`${xC[i]} scale-[1.03] shadow-lg`:`border-white/10 bg-white/[0.04] text-slate-400 hover:border-white/25`}`,children:[L.jsx(`span`,{className:`mb-3 block text-xs font-black uppercase tracking-widest opacity-70`,children:String(a+1).padStart(2,`0`)}),L.jsx(`strong`,{className:`block text-base text-inherit`,children:e}),L.jsx(`span`,{className:`mt-2 block text-sm leading-6 text-inherit opacity-80`,children:t})]},e))})]}):null}function CC({content:e}){return L.jsx(up,{remarkPlugins:vC,rehypePlugins:yC,components:{h2:({children:e})=>L.jsx(`h2`,{id:function(e){return function(e){return String(e).replace(/\s+/g,` `).trim()}(e).toLowerCase().replace(/[^a-z0-9]+/g,`-`).replace(/(^-|-$)/g,``)}(e),className:`mb-4 mt-11 scroll-mt-24 text-[27px] font-bold tracking-tight text-slate-950 first:mt-0 dark:text-white`,children:e}),p:({children:e})=>L.jsx(`p`,{className:`mb-5 leading-7 text-slate-600 dark:text-slate-300`,children:e}),strong:({children:e})=>L.jsx(`strong`,{className:`font-bold text-slate-900 dark:text-slate-100`,children:e}),blockquote:({children:e})=>L.jsx(`blockquote`,{className:`my-6 rounded-lg border border-blue-200 border-l-[3px] border-l-blue-500 bg-blue-50 px-5 py-4 text-slate-700 dark:border-blue-500/20 dark:border-l-blue-400 dark:bg-blue-500/10 dark:text-slate-200`,children:e}),ul:({children:e})=>L.jsx(`ul`,{className:`mb-5 list-disc pl-6 marker:text-blue-500`,children:e}),ol:({children:e})=>L.jsx(`ol`,{className:`mb-5 list-decimal pl-6 marker:text-blue-500`,children:e}),li:({children:e})=>L.jsx(`li`,{className:`mb-2 pl-1`,children:e}),img:({src:e,alt:t})=>L.jsx(`img`,{src:e?.startsWith(`images/`)?`/images/system-design/${e.replace(/^images\//,``)}`:e,alt:t,className:`my-6 h-auto max-w-full rounded-lg border border-slate-200 bg-white object-contain dark:border-white/10`,loading:`lazy`}),a:({href:e,children:t})=>L.jsx(`a`,{href:e?.startsWith(`animations/`)?`/animations/system-design/${e.replace(/^animations\//,``)}`:e,children:t}),table:({children:e})=>L.jsx(`div`,{className:`my-6 overflow-x-auto rounded-lg border border-slate-200 dark:border-white/10`,children:L.jsx(`table`,{className:`w-full border-collapse text-sm`,children:e})}),th:({children:e})=>L.jsx(`th`,{className:`border-b border-slate-200 bg-slate-100 px-4 py-3 text-left font-bold text-slate-900 dark:border-white/10 dark:bg-white/5 dark:text-slate-100`,children:e}),td:({children:e})=>L.jsx(`td`,{className:`border-b border-slate-200 px-4 py-3 text-left last:border-b-0 dark:border-white/10`,children:e}),pre:({children:e})=>L.jsx(`pre`,{className:`my-6 overflow-x-auto rounded-lg border border-slate-700 bg-[#0d1117] shadow-lg`,children:e}),code:({className:e,children:t})=>e?L.jsx(`code`,{className:`${e} block p-5 font-mono text-sm leading-6 text-slate-100`,children:t}):L.jsx(`code`,{className:`rounded bg-slate-100 px-1.5 py-0.5 font-mono text-sm text-slate-900 dark:bg-white/10 dark:text-slate-100`,children:t})},children:e})}function wC({implementations:e}){let[t,n]=v.useState(e[0].language),r=e.find(e=>e.language===t)??e[0];return L.jsxs(`div`,{className:`my-5 flex h-[340px] flex-col overflow-hidden rounded-lg border border-slate-700 bg-[#0d1117] shadow-lg`,children:[L.jsx(`div`,{className:`flex shrink-0 gap-1 border-b border-slate-700 bg-[#161b22] p-1.5`,role:`tablist`,"aria-label":`Implementation language`,children:e.map(({language:e,label:r})=>L.jsx(`button`,{type:`button`,role:`tab`,"aria-selected":t===e,className:`rounded-md px-3.5 py-1.5 text-sm font-bold transition ${t===e?`bg-blue-600 text-white`:`text-slate-400 hover:text-slate-100`}`,onClick:()=>n(e),children:r},e))}),L.jsx(`div`,{className:`min-h-0 flex-1 overflow-auto`,role:`tabpanel`,children:L.jsx(up,{remarkPlugins:vC,rehypePlugins:yC,components:{pre:({children:e})=>L.jsx(`pre`,{className:`m-0 w-max min-w-full`,children:e}),code:({className:e,children:t})=>L.jsx(`code`,{className:`${e||``} block w-max min-w-full whitespace-pre p-5 font-mono text-sm leading-6 text-slate-100`,children:t})},children:`\`\`\`${r.language}
 ${r.code}
-\`\`\``})},r.language)]})}function SC({content:e}){let{before:t,implementations:n,after:r}=function(e){let t=e.indexOf(`<!-- implementation-tabs -->`);if(t===-1)return{before:e,implementations:[],after:``};let n=e.slice(t+28),r=/```(java|python|cpp)\r?\n([\s\S]*?)```/g,i=[],a;for(;(a=r.exec(n))!==null;)i.push({language:a[1],label:a[1]===`java`?`Java`:a[1]===`python`?`Python`:`C++`,code:a[2].trim()});return{before:e.slice(0,t),implementations:i,after:n.replace(r,``).trim()}}(e);return L.jsxs(`div`,{className:`max-w-none text-[17px] leading-[1.78] text-slate-600 dark:text-slate-300`,children:[t&&L.jsx(bC,{content:t}),n.length>0&&L.jsx(xC,{implementations:n}),r&&L.jsx(bC,{content:r})]})}var CC=Object.entries(Object.assign({"./context/LLM/llm-from-scratch.md":`---
+\`\`\``})},r.language)]})}function TC({content:e}){let t=[],n=0,r=[...e.matchAll(/<!--\s*animation:([a-z-]+)\s*-->/g)];for(let i of r)t.push({type:`markdown`,content:e.slice(n,i.index)}),t.push({type:`animation`,lessonKey:i[1]}),n=i.index+i[0].length;return t.push({type:`markdown`,content:e.slice(n)}),L.jsx(`div`,{className:`max-w-none text-[17px] leading-[1.78] text-slate-600 dark:text-slate-300`,children:t.map((e,t)=>{if(e.type===`animation`)return L.jsx(SC,{lessonKey:e.lessonKey},`animation-${e.lessonKey}-${t}`);let{before:n,implementations:r,after:i}=function(e){let t=e.indexOf(`<!-- implementation-tabs -->`);if(t===-1)return{before:e,implementations:[],after:``};let n=e.slice(t+28),r=/```(java|python|cpp)\r?\n([\s\S]*?)```/g,i=[],a;for(;(a=r.exec(n))!==null;)i.push({language:a[1],label:a[1]===`java`?`Java`:a[1]===`python`?`Python`:`C++`,code:a[2].trim()});return{before:e.slice(0,t),implementations:i,after:n.replace(r,``).trim()}}(e.content);return L.jsxs(`div`,{children:[n&&L.jsx(CC,{content:n}),r.length>0&&L.jsx(wC,{implementations:r}),i&&L.jsx(CC,{content:i})]},`markdown-${t}`)})})}var EC=Object.entries(Object.assign({"./context/LLM/llm-from-scratch.md":`---
 slug: llm-architecture-from-scratch
 title: LLM Architecture From Scratch
 category: Artificial Intelligence · LLM Engineering
 description: Learn transformer-based LLM architecture from scratch through annotated diagrams, tokenization, attention, training, and sampling notes.
-updated: Updated Dec 30, 2026 · 25 min read
+updated: Updated Sep 30, 2026 · 25 min read
+published: 2026-09-30
 author: Tushar Keshari
 order: 3
 ---
@@ -327,26 +328,6 @@ order: 3
 **Code repository:** [Tushar-Keshari/LLM-architecture](https://github.com/Tushar-Keshari/LLM-architecture)
 
 **Repository verification status:** GitHub contents could not be accessed in this environment. All included code is illustrative and **must not** be presented as copied from or tested against that repository. Replace or augment these snippets after inspecting the repository files.
-
-## Contents
-
-- [01. Introduction, pretraining and fine-tuning](#01.-introduction-pretraining-and-fine-tuning) (notes pages 1-4)
-- [02. Transformer families and historical context](#02.-transformer-families-and-historical-context) (notes pages 5-12)
-- [03. Tokenization and byte-pair encoding](#03.-tokenization-and-byte-pair-encoding) (notes pages 13-16)
-- [04. Sliding-window input-target pairs](#04.-sliding-window-input-target-pairs) (notes pages 16-17)
-- [05. Token embeddings and positional information](#05.-token-embeddings-and-positional-information) (notes pages 18-22)
-- [06. Attention: scores, Q/K/V and scaling](#06.-attention-scores-q/k/v-and-scaling) (notes pages 23-29)
-- [07. Causal attention, dropout and multi-head attention](#07.-causal-attention-dropout-and-multi-head-attention) (notes pages 30-35)
-- [08. GPT decoder block: normalization, GELU and residuals](#08.-gpt-decoder-block-normalization-gelu-and-residuals) (notes pages 36-45)
-- [09. Autoregressive generation](#09.-autoregressive-generation) (notes pages 46-48)
-- [10. Cross-entropy, perplexity and training](#10.-cross-entropy-perplexity-and-training) (notes pages 48-53)
-- [11. Sampling: temperature, top-k and checkpoints](#11.-sampling-temperature-top-k-and-checkpoints) (notes pages 54-55)
-- [12. Classification fine-tuning resources](#12.-classification-fine-tuning-resources)
-- [13. Model training, evaluation and deployment](#13.-model-training-evaluation-and-deployment)
-- [14. Retrieval, alignment and production LLM systems](#14.-retrieval-alignment-and-production-llm-systems)
-- [15. Suggested learning project sequence](#15.-suggested-learning-project-sequence)
-
----
 
 ## How to read this guide
 
@@ -793,9 +774,10 @@ slug: binary-search
 title: Binary Search
 category: Algorithms · Searching
 description: Understand the algorithm, visualize the search process, and compare implementations in Java and Python.
-updated: Updated Dec 28, 2026 · 6 min read
+updated: Updated Dec 4, 2026 · 6 min read
 author: Tushar Keshari
 order: 1
+draft: true
 ---
 
 Binary search is an efficient algorithm for finding a target value in a **sorted** collection. Instead of checking every element, it repeatedly divides the search interval in half.
@@ -894,7 +876,3037 @@ int binarySearch(const std::vector<int>& arr, int target) {
 
 - Binary search reduces the remaining search area by half each iteration.
 - Returning \`-1\` commonly indicates that the target is not present.
-- Use \`left + (right - left) / 2\` or its language equivalent to avoid overflow in languages with fixed-size integers.`})).map(([e,t])=>{let{metadata:n,content:r}=function(e){if(!e.startsWith(`---`))return{metadata:{},content:e};let t=e.split(/^---\s*$/m);if(t.length<3)return{metadata:{},content:e};let n={};return t[1].trim().split(`
-`).forEach(e=>{let t=e.indexOf(`:`);if(t===-1)return;let r=e.slice(0,t).trim(),i=e.slice(t+1).trim();(i.startsWith(`"`)&&i.endsWith(`"`)||i.startsWith(`'`)&&i.endsWith(`'`))&&(i=i.slice(1,-1)),n[r]=i}),{metadata:n,content:t.slice(2).join(`---`).trimStart()}}(t),i=n.slug||e.split(`/`).pop().replace(/\.md$/,``).toLowerCase().replace(/[^a-z0-9]+/g,`-`).replace(/(^-|-$)/g,``);return{slug:i,title:n.title||i.replace(/-/g,` `),category:n.category||`Article`,description:n.description||``,updated:n.updated||``,author:n.author||`Tushar Keshari`,order:Number(n.order||0),content:r,contents:function(e){return[...e.matchAll(/^##\s+(.+)$/gm)].map(e=>{let t=e[1].trim();return[t,`#${t.toLowerCase().replace(/[^a-z0-9]+/g,`-`).replace(/(^-|-$)/g,``)}`]})}(r)}}).sort((e,t)=>t.order-e.order);function wC(){let{slug:e}=function(){let{matches:e}=v.useContext(wt);return e[e.length-1]?.params??{}}(),t=function(e){return CC.find(t=>t.slug===e)}(e);return v.useEffect(()=>{let e=localStorage.getItem(`theme`)||`dark`;document.documentElement.classList.toggle(`dark`,e===`dark`)},[]),t?L.jsx(`div`,{className:`min-h-screen bg-slate-50 text-slate-700 transition-colors duration-300 dark:bg-[#090e1a] dark:text-slate-300`,children:L.jsxs(`main`,{className:`mx-auto max-w-[1180px] px-5 pb-24 pt-7`,children:[L.jsxs(`div`,{className:`mb-9 flex items-center gap-2 text-xs text-slate-400`,"aria-label":`Breadcrumb`,children:[L.jsx(xr,{className:`no-underline hover:text-blue-500`,to:`/`,children:`Home`}),L.jsx(`span`,{children:`/`}),L.jsx(xr,{className:`no-underline hover:text-blue-500`,to:`/posts`,children:`Posts`}),L.jsx(`span`,{children:`/`}),L.jsx(`span`,{children:t.title})]}),L.jsxs(`section`,{className:`mb-12 border-b border-slate-200 pb-8 dark:border-white/10 lg:ml-[245px]`,children:[L.jsx(`p`,{className:`mb-3 text-xs font-extrabold uppercase tracking-[0.16em] text-blue-500`,children:t.category}),L.jsx(`h1`,{className:`mb-4 text-5xl font-bold leading-[1.02] tracking-tight text-slate-950 dark:text-white md:text-[58px]`,children:t.title}),L.jsx(`p`,{className:`mb-6 max-w-2xl text-lg leading-8 text-slate-500 dark:text-slate-400`,children:t.description}),L.jsxs(`div`,{className:`flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300`,children:[L.jsx(`span`,{className:`grid size-9 place-items-center rounded-full bg-blue-50 text-[11px] font-extrabold text-blue-600 dark:bg-blue-500/15`,children:`DK`}),L.jsxs(`span`,{className:`flex flex-col`,children:[L.jsx(`strong`,{children:t.author}),t.updated&&L.jsx(`small`,{className:`text-slate-400`,children:t.updated})]})]})]}),L.jsxs(`div`,{className:`grid items-start gap-8 lg:grid-cols-[215px_minmax(0,820px)]`,children:[L.jsx(`aside`,{className:`hidden lg:block`,"aria-label":`On this page`,children:L.jsxs(`div`,{className:`sticky top-24 flex flex-col border-l border-slate-200 pl-4 dark:border-white/10`,children:[L.jsx(`h2`,{className:`mb-3 text-xs font-extrabold uppercase tracking-widest text-slate-500`,children:`Contents`}),t.contents.map(([e,t],n)=>L.jsx(`a`,{className:`py-1 pl-2 text-[13px] no-underline hover:text-blue-500 dark:text-slate-400 ${n===0?`-ml-[17px] border-l-2 border-blue-500 font-bold text-blue-500`:`text-slate-500`}`,href:t,children:e},t))]})}),L.jsx(`article`,{className:`min-w-0`,children:L.jsx(SC,{content:t.content})})]})]})}):L.jsx(xn,{to:`/posts`,replace:!0})}var TC=[{label:`Home`,href:`/`},{label:`Posts`,href:`/posts`},{label:`About`,href:`/about`},{label:`Contact me`,href:`/contact`}];function EC(){return L.jsx(`header`,{className:`sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl dark:border-white/10 dark:bg-[#090e1a]/90`,children:L.jsxs(`div`,{className:`mx-auto flex min-h-20 max-w-[1180px] items-center justify-between gap-6 px-5`,children:[L.jsxs(Sr,{className:`shrink-0 text-xl font-extrabold tracking-tight text-slate-950 no-underline dark:text-white`,to:`/`,"aria-label":`Tushar - Go to home`,children:[`Tushar`,L.jsx(`span`,{className:`text-blue-500`,children:`.`})]}),L.jsx(`nav`,{className:`flex items-center gap-1 overflow-x-auto rounded-full border border-slate-200/80 bg-slate-100/80 p-1.5 dark:border-white/10 dark:bg-white/[0.06]`,"aria-label":`Primary navigation`,children:TC.map(e=>L.jsx(Sr,{className:({isActive:e})=>`whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold no-underline transition-colors sm:px-4 ${e?`bg-white text-slate-950 shadow-sm dark:bg-blue-500 dark:text-white`:`text-slate-500 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white`}`,to:e.href,children:e.label},e.label))})]})})}function ew(){return L.jsx(`main`,{className:`min-h-[calc(100vh-80px)] bg-slate-50 text-slate-700 dark:bg-[#090e1a] dark:text-slate-300`,children:L.jsxs(`section`,{className:`mx-auto grid max-w-[1180px] items-center gap-10 px-5 py-16 md:min-h-[620px] md:grid-cols-[1fr_0.78fr] md:py-24`,children:[L.jsxs(`div`,{children:[L.jsx(`p`,{className:`mb-5 text-xs font-extrabold uppercase tracking-[0.2em] text-blue-500`,children:`Welcome to my portfolio`}),L.jsxs(`h1`,{className:`max-w-3xl text-5xl font-bold leading-[1.05] tracking-tight text-slate-950 dark:text-white md:text-7xl`,children:[`Learning, building,`,L.jsx(`span`,{className:`block text-blue-500`,children:`and sharing.`})]}),L.jsx(`p`,{className:`mt-7 max-w-xl text-lg leading-8 text-slate-600 dark:text-slate-400`,children:`I'm Tushar Keshari, an Electronics Engineering graduate exploring software, algorithms, and practical technology.`}),L.jsxs(`div`,{className:`mt-9 flex flex-wrap gap-3`,children:[L.jsx(xr,{className:`rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white no-underline shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-500`,to:`/posts`,children:`Read my posts`}),L.jsx(xr,{className:`rounded-full border border-slate-300 px-6 py-3 text-sm font-bold text-slate-700 no-underline transition hover:border-blue-400 hover:text-blue-600 dark:border-white/15 dark:text-slate-200`,to:`/about`,children:`About me`})]})]}),L.jsxs(`div`,{className:`relative mx-auto w-full max-w-[460px]`,children:[L.jsx(`div`,{className:`absolute -left-5 top-10 h-28 w-28 rounded-full bg-blue-500/15 blur-2xl`}),L.jsx(`div`,{className:`relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-3 shadow-2xl shadow-slate-900/10 dark:border-white/10 dark:bg-white/[0.04]`,children:L.jsx(`img`,{className:`aspect-[4/5] w-full rounded-[1.45rem] object-cover object-center`,src:`/images/tushar-profile.jpg`,alt:`Tushar Keshari`})})]})]})})}function tw(){return L.jsxs(`section`,{id:`about`,className:`border-b border-slate-200 bg-white py-16 dark:border-white/10 dark:bg-[#090e1a] md:py-24`,children:[L.jsxs(`div`,{className:`mx-auto grid max-w-295 items-center gap-12 px-5 lg:grid-cols-[1fr_0.82fr]`,children:[L.jsxs(`div`,{children:[L.jsx(`p`,{className:`mb-4 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-500`,children:`About me`}),L.jsx(`h1`,{className:`max-w-xl text-4xl font-bold leading-tight tracking-tight text-slate-950 dark:text-white md:text-6xl`,children:`Hi, I'm Tushar.`}),L.jsx(`p`,{className:`mt-6 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300`,children:`I'm a Software Development Engineer-1 with 1.5+ years of experience building backend systems at Mastercard. I'm an Electronics and Communication Engineering graduate from Sardar Vallabhbhai National Institute of Technology, Surat, and I enjoy solving problems where engineering fundamentals meet practical software innovation.`}),L.jsxs(`div`,{className:`mt-8 flex flex-wrap gap-3`,children:[L.jsx(`a`,{className:`rounded-full px-5 py-3 text-sm font-bold text-white no-underline shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-500`,href:`https://www.linkedin.com/in/tushar-keshari-6abb73222/`,target:`_blank`,rel:`noreferrer`,children:`View my LinkedIn`}),L.jsx(`a`,{className:`rounded-full px-5 py-3 text-sm font-bold text-white no-underline shadow-lg shadow-blue-600/20 
-              transition hover:-translate-y-0.5 `,href:`https://github.com/Tushar-Keshari`,target:`_blank`,rel:`noreferrer`,children:`View my GitHub`})]}),L.jsxs(`dl`,{className:`mt-10 grid grid-cols-2 gap-4 border-t border-slate-200 pt-6 dark:border-white/10 sm:grid-cols-3`,children:[L.jsxs(`div`,{children:[L.jsx(`dt`,{className:`text-xs font-bold uppercase tracking-wider text-slate-400`,children:`Education`}),L.jsx(`dd`,{className:`mt-1 text-sm font-semibold text-slate-800 dark:text-slate-100`,children:`ECE, Minor in CS`})]}),L.jsxs(`div`,{children:[L.jsx(`dt`,{className:`text-xs font-bold uppercase tracking-wider text-slate-400`,children:`Institute`}),L.jsx(`dd`,{className:`mt-1 text-sm font-semibold text-slate-800 dark:text-slate-100`,children:`SVNIT Surat`})]}),L.jsxs(`div`,{className:`col-span-2 sm:col-span-1`,children:[L.jsx(`dt`,{className:`text-xs font-bold uppercase tracking-wider text-slate-400`,children:`Convocation`}),L.jsx(`dd`,{className:`mt-1 text-sm font-semibold text-slate-800 dark:text-slate-100`,children:`21st Convocation`})]})]}),L.jsxs(`div`,{className:`mt-8`,children:[L.jsx(`p`,{className:`mb-3 text-xs font-extrabold uppercase tracking-[0.16em] text-slate-400`,children:`Technology stack`}),L.jsx(`div`,{className:`flex flex-wrap gap-2`,children:[`Java`,`Spring Boot`,`Microservices`,`REST APIs`,`Docker`,`Oracle`,`PostgreSQL`,`React Native`,`LLM`,`RAG`,`Vector Databases`].map(e=>L.jsx(`span`,{className:`rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-600 dark:border-white/10 dark:bg-white/4 dark:text-slate-300`,children:e},e))})]})]}),L.jsxs(`div`,{className:`relative mx-auto w-full max-w-130 pb-10 pl-5 sm:pl-10`,children:[L.jsx(`div`,{className:`absolute inset-y-8 left-0 w-20 rounded-3xl bg-blue-500/10 sm:w-28`}),L.jsx(`div`,{className:`relative overflow-hidden rounded-4xl border border-white/70 bg-slate-100 shadow-2xl shadow-slate-900/15 dark:border-white/10 dark:bg-white/5`,children:L.jsx(`img`,{className:`aspect-4/5 w-full object-cover object-center`,src:`/images/tushar-profile.jpg`,alt:`Tushar standing outside the Department of Electronics Engineering`})}),L.jsx(`img`,{className:`absolute bottom-0 -right-2 aspect-16/10 w-[58%] rounded-2xl border-4 border-white object-cover shadow-xl dark:border-[#090e1a] sm:right-[-18px]`,src:`/images/graduation.jpg`,alt:`Tushar at the 21st convocation ceremony`})]})]}),L.jsxs(`div`,{className:`mx-auto mt-16 max-w-295 px-5`,children:[L.jsx(`div`,{className:`mb-8 flex items-end justify-between gap-4 border-b border-slate-200 pb-5 dark:border-white/10`,children:L.jsxs(`div`,{children:[L.jsx(`p`,{className:`mb-2 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-500`,children:`My journey`}),L.jsx(`h2`,{className:`text-3xl font-bold tracking-tight text-slate-950 dark:text-white`,children:`A timeline of growth`})]})}),L.jsxs(`ol`,{className:`relative grid gap-0 md:grid-cols-3`,children:[L.jsxs(`li`,{className:`relative border-l border-slate-200 pb-10 pl-7 md:border-l-0 md:border-t md:pb-0 md:pl-0 md:pr-8 md:pt-7 dark:border-white/10`,children:[L.jsx(`span`,{className:`absolute -left-1.75 top-0 size-3.5 rounded-full border-[3px] border-white bg-blue-500 shadow-sm md:left-0 md:top-[-7px] dark:border-[#090e1a]`}),L.jsx(`p`,{className:`text-xs font-extrabold uppercase tracking-[0.16em] text-blue-500`,children:`Present`}),L.jsx(`h3`,{className:`mt-3 text-lg font-bold text-slate-950 dark:text-white`,children:`Software Development Engineer - 1`}),L.jsx(`p`,{className:`mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400`,children:`Building backend systems at Mastercard with Java, Spring Boot, microservices, Docker, Oracle, REST APIs, and scalable system design.`})]}),L.jsxs(`li`,{className:`relative border-l border-slate-200 pb-10 pl-7 md:border-l-0 md:border-t md:pb-0 md:pl-0 md:pr-8 md:pt-7 dark:border-white/10`,children:[L.jsx(`span`,{className:`absolute -left-1.75 top-0 size-3.5 rounded-full border-[3px] border-white bg-slate-400 shadow-sm md:left-0 md:top-[-7px] dark:border-[#090e1a]`}),L.jsx(`p`,{className:`text-xs font-extrabold uppercase tracking-[0.16em] text-slate-400`,children:`2025`}),L.jsx(`h3`,{className:`mt-3 text-lg font-bold text-slate-950 dark:text-white`,children:`Web Development Intern`}),L.jsx(`p`,{className:`mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400`,children:`Completed Web Development Internship at Atlas Software Technologies with proficiency in HTML, CSS, JavaScript, and React.`})]}),L.jsxs(`li`,{className:`relative border-l border-slate-200 pl-7 md:border-l-0 md:border-t md:pl-0 md:pr-8 md:pt-7 dark:border-white/10`,children:[L.jsx(`span`,{className:`absolute -left-1.75 top-0 size-3.5 rounded-full border-[3px] border-white bg-slate-400 shadow-sm md:left-0 md:top-[-7px] dark:border-[#090e1a]`}),L.jsx(`p`,{className:`text-xs font-extrabold uppercase tracking-[0.16em] text-slate-400`,children:`Education`}),L.jsx(`h3`,{className:`mt-3 text-lg font-bold text-slate-950 dark:text-white`,children:`SVNIT Surat`}),L.jsx(`p`,{className:`mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400`,children:`B.Tech. in Electronics and Communication Engineering with a Minor in Computer Science, CGPA 8.45/10, and strong foundations in DSA, databases, operating systems, and computer networks.`})]})]})]}),L.jsx(`div`,{id:`contact`,className:`mx-auto mt-12 max-w-295 scroll-mt-28 px-5`,children:L.jsxs(`a`,{className:`flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-6 py-5 text-slate-900 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md dark:border-white/10 dark:bg-[#111827] dark:text-white dark:hover:border-blue-500/50`,href:`https://www.linkedin.com/in/tushar-keshari-6abb73222/`,target:`_blank`,rel:`noreferrer`,children:[L.jsxs(`span`,{children:[L.jsx(`small`,{className:`block text-xs font-bold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400`,children:`Let's connect`}),L.jsx(`strong`,{className:`mt-1.5 block text-lg text-slate-950 dark:text-white`,children:`Find me on LinkedIn`})]}),L.jsx(`span`,{className:`text-2xl text-blue-500`,"aria-hidden":`true`,children:`↗`})]})})]})}function nw(){return L.jsx(`main`,{className:`min-h-[calc(100vh-80px)]`,children:L.jsx(tw,{})})}function rw(){return L.jsx(`main`,{className:`min-h-[calc(100vh-80px)] bg-slate-50 px-5 py-16 dark:bg-[#090e1a] md:py-24`,children:L.jsxs(`div`,{className:`mx-auto max-w-[1180px]`,children:[L.jsx(`p`,{className:`mb-3 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-500`,children:`Blog`}),L.jsx(`h1`,{className:`text-4xl font-bold tracking-tight text-slate-950 dark:text-white md:text-6xl`,children:`Latest posts`}),L.jsx(`p`,{className:`mt-4 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-400`,children:`Practical notes on algorithms, data structures, and programming concepts.`}),L.jsx(`div`,{className:`mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3`,children:CC.map(e=>L.jsxs(xr,{className:`group rounded-3xl border border-slate-200 bg-white p-6 text-slate-700 no-underline shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300`,to:`/posts/${e.slug}`,children:[L.jsx(`span`,{className:`text-xs font-extrabold uppercase tracking-widest text-blue-500`,children:e.category}),L.jsx(`h2`,{className:`mt-4 text-2xl font-bold text-slate-950 dark:text-white`,children:e.title}),e.description&&L.jsx(`p`,{className:`mt-3 leading-7 text-slate-500 dark:text-slate-400`,children:e.description}),L.jsxs(`span`,{className:`mt-6 flex items-center justify-between text-sm font-bold text-slate-700 dark:text-slate-200`,children:[`Read article`,L.jsx(`span`,{className:`text-xl text-blue-500 transition group-hover:translate-x-1`,children:`→`})]})]},e.slug))})]})})}function iw(){let[e,t]=v.useState(!1);return L.jsx(`main`,{className:`min-h-[calc(100vh-80px)] bg-slate-50 px-5 py-16 dark:bg-[#090e1a] md:py-24`,children:L.jsxs(`section`,{className:`mx-auto max-w-[780px]`,children:[L.jsxs(`div`,{className:`mb-9`,children:[L.jsx(`p`,{className:`mb-3 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-500`,children:`Contact me`}),L.jsx(`h1`,{className:`text-4xl font-bold tracking-tight text-slate-950 dark:text-white md:text-6xl`,children:`Let's start a conversation.`}),L.jsx(`p`,{className:`mt-5 max-w-xl text-lg leading-8 text-slate-600 dark:text-slate-400`,children:`Share a few details about your project, opportunity, or question, or book a meeting directly.`}),L.jsxs(`a`,{className:`mt-6 inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white no-underline shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-500`,href:`https://topmate.io/keshari10`,target:`_blank`,rel:`noreferrer`,children:[`Book or schedule a meet`,L.jsx(`span`,{"aria-hidden":`true`,children:`↗`})]})]}),L.jsx(`div`,{className:`rounded-4xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 dark:border-white/10 dark:bg-white/[0.04] sm:p-8 md:p-10`,children:e?L.jsxs(`div`,{className:`rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-6 text-emerald-800 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300`,role:`status`,children:[L.jsx(`h2`,{className:`text-xl font-bold`,children:`Thank you for reaching out.`}),L.jsx(`p`,{className:`mt-2 text-sm leading-6`,children:`Your message has been received. I'll get back to you soon.`}),L.jsx(`button`,{type:`button`,className:`mt-5 rounded-full border border-emerald-300 px-4 py-2 text-sm font-bold transition hover:bg-emerald-100 dark:border-emerald-500/30 dark:hover:bg-emerald-500/10`,onClick:()=>t(!1),children:`Send another message`})]}):L.jsxs(`form`,{className:`grid gap-5`,onSubmit:function(e){e.preventDefault(),e.currentTarget.reset(),t(!0)},children:[L.jsxs(`div`,{className:`grid gap-5 sm:grid-cols-2`,children:[L.jsxs(`label`,{className:`grid gap-2 text-sm font-bold text-slate-700 dark:text-slate-200`,children:[`Full name`,L.jsx(`input`,{className:`h-12 rounded-xl border border-slate-300 bg-white px-4 font-normal text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-[#090e1a] dark:text-white`,type:`text`,name:`name`,placeholder:`Enter your name`,autoComplete:`name`,required:!0})]}),L.jsxs(`label`,{className:`grid gap-2 text-sm font-bold text-slate-700 dark:text-slate-200`,children:[`Email address`,L.jsx(`input`,{className:`h-12 rounded-xl border border-slate-300 bg-white px-4 font-normal text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-[#090e1a] dark:text-white`,type:`email`,name:`email`,placeholder:`you@example.com`,autoComplete:`email`,required:!0})]})]}),L.jsxs(`label`,{className:`grid gap-2 text-sm font-bold text-slate-700 dark:text-slate-200`,children:[`Phone number `,L.jsx(`span`,{className:`text-slate-400`,children:`(optional)`}),L.jsx(`input`,{className:`h-12 rounded-xl border border-slate-300 bg-white px-4 font-normal text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-[#090e1a] dark:text-white`,type:`tel`,name:`phone`,placeholder:`+91 98765 43210`,autoComplete:`tel`})]}),L.jsxs(`label`,{className:`grid gap-2 text-sm font-bold text-slate-700 dark:text-slate-200`,children:[`Subject`,L.jsx(`input`,{className:`h-12 rounded-xl border border-slate-300 bg-white px-4 font-normal text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-[#090e1a] dark:text-white`,type:`text`,name:`subject`,placeholder:`What is this about?`,required:!0})]}),L.jsxs(`label`,{className:`grid gap-2 text-sm font-bold text-slate-700 dark:text-slate-200`,children:[`Message`,L.jsx(`textarea`,{className:`min-h-36 resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 font-normal leading-6 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-[#090e1a] dark:text-white`,name:`message`,placeholder:`Write your message here...`,required:!0})]}),L.jsx(`button`,{type:`submit`,className:`mt-1 h-12 rounded-full bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-500`,children:`Send message`})]})})]})})}function aw(){let e=new Date().getFullYear();return L.jsx(`footer`,{className:`border-t border-slate-200 bg-white text-slate-600
-     dark:border-white/10 dark:bg-[#090e1a] dark:text-slate-400`,children:L.jsxs(`div`,{className:`mx-auto max-w-295 px-5 py-8 *:flex *:items-center *:justify-center *:gap-6`,children:[L.jsxs(`p`,{children:[`Copyright `,e,` Tushar Keshari. All rights reserved.`]}),L.jsx(`a`,{className:`font-semibold no-underline transition hover:text-blue-500`,href:`https://www.linkedin.com/in/tushar-keshari-6abb73222/`,target:`_blank`,rel:`noreferrer`,children:`LinkedIn ↗`})]})})}ri.createRoot(document.getElementById(`root`)).render(L.jsx(v.StrictMode,{children:L.jsx(function({basename:e,children:t,useTransitions:n,window:r}){let i=v.useRef();i.current??=w({window:r,v5Compat:!0});let a=i.current,[o,s]=v.useState({action:a.action,location:a.location}),c=v.useCallback(e=>{n===!1?s(e):v.startTransition(()=>s(e))},[n]);return v.useLayoutEffect(()=>a.listen(c),[a,c]),v.createElement(Cn,{basename:e,children:t,location:o.location,navigationType:o.action,navigator:a,useTransitions:n})},{children:L.jsx(function(){let{pathname:e}=an();return v.useEffect(()=>{window.scrollTo(0,0)},[e]),L.jsxs(`div`,{className:`min-h-screen`,children:[L.jsx(EC,{}),L.jsxs(wn,{children:[L.jsx(Sn,{path:`/`,element:L.jsx(ew,{})}),L.jsx(Sn,{path:`/about`,element:L.jsx(nw,{})}),L.jsx(Sn,{path:`/posts`,element:L.jsx(rw,{})}),L.jsx(Sn,{path:`/posts/:slug`,element:L.jsx(wC,{})}),L.jsx(Sn,{path:`/contact`,element:L.jsx(iw,{})}),L.jsx(Sn,{path:`*`,element:L.jsx(xn,{to:`/`,replace:!0})})]}),L.jsx(aw,{})]})},{})})}));
+- Use \`left + (right - left) / 2\` or its language equivalent to avoid overflow in languages with fixed-size integers.`,"./context/system-design/01_Distributed_Systems.md":`---
+slug: distributed-systems
+title: Distributed Systems
+category: System Design
+description: Practical notes on distributed systems, failure modes, consistency, and resilience patterns.
+updated: Updated Aug 5, 2026 · 12 min read
+published: 2026-08-05
+author: Tushar Keshari
+order: 20
+---
+
+# Distributed Systems
+
+> Practical system-design notes with examples, failure modes, diagrams, and further reading. Each topic below is independently summarized, not copied from an article.
+
+![Distributed Systems overview](images/distributed.png)
+
+**Animation:** [Open the animated distributed systems walkthrough](animations/distributed.html). Animations are separate HTML because GitHub Markdown does not execute scripts.
+
+## Partial Failure
+
+**Concept.** Only some nodes, requests, or network paths fail while the rest continue working.
+
+**Concrete example.** Payment succeeds but confirmation times out; query status before retrying.
+
+**Design trade-off / common mistake.** A timeout is not proof that the write did not happen.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Timeouts
+
+**Concept.** A deadline limits how long a caller waits for a dependency; distinguish connect, read and end-to-end deadlines.
+
+**Concrete example.** Set a total request budget and pass the remaining budget to downstream calls.
+
+**Design trade-off / common mistake.** Too-short deadlines create false failures and retry storms.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## CAP Theorem
+
+<!-- animation:cap -->
+
+**Concept.** Under a network partition, a distributed data system cannot guarantee both linearizable consistency and availability for every request.
+
+**Concrete example.** During a partition, reject some writes to preserve a single authoritative value, or accept writes that require reconciliation.
+
+**Design trade-off / common mistake.** CAP does not say every system permanently chooses only two of three properties.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Consistency Models
+
+**Concept.** A consistency model specifies which read/write histories clients may observe: linearizable, sequential, causal, eventual, etc.
+
+**Concrete example.** A profile counter may be eventually consistent; an account balance often needs stronger coordination.
+
+**Design trade-off / common mistake.** Database ACID consistency is different from distributed read consistency.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Read-your-writes
+
+**Concept.** A client reading after its own successful write sees that write, even if other clients may still see stale data.
+
+**Concrete example.** Route a user's post-update reads to the leader or carry a session version.
+
+**Design trade-off / common mistake.** Ordinary eventual consistency does not promise this automatically.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Quorums
+
+**Concept.** Read and write operations contact subsets of replicas to achieve a chosen consistency/durability tradeoff.
+
+**Concrete example.** For N=3, R=2 and W=2 intersect, assuming the quorum protocol and replica model support the intended guarantee.
+
+**Design trade-off / common mistake.** R+W>N alone does not guarantee linearizability under every failure/reconfiguration model.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Leader Election
+
+**Concept.** Nodes agree on an authoritative coordinator or leader for a term/epoch.
+
+**Concrete example.** A consensus protocol elects a leader to sequence replicated-log entries.
+
+**Design trade-off / common mistake.** Without fencing or terms, an old leader may keep acting.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Split-Brain
+
+**Concept.** Two nodes or partitions both believe they are authoritative.
+
+**Concrete example.** A lease expires but the old leader is paused and later resumes writing.
+
+**Design trade-off / common mistake.** Use fencing tokens and quorum coordination, not just heartbeats.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Retries & Backoff
+
+**Concept.** Retry transient failures with bounded attempts, exponential delays, and randomized jitter.
+
+**Concrete example.** Retry a timed-out idempotent GET with capped full jitter.
+
+**Design trade-off / common mistake.** Retrying non-idempotent operations can duplicate side effects.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## Circuit Breakers
+
+**Concept.** A caller temporarily stops requests to an unhealthy dependency, then probes recovery.
+
+**Concrete example.** Open after sustained failures, half-open for limited test traffic.
+
+**Design trade-off / common mistake.** A breaker is not a substitute for capacity control or timeouts.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Bulkheads
+
+**Concept.** Partition resources so one failing workload cannot consume every thread or connection.
+
+**Concrete example.** Separate thread pools for recommendation and checkout calls.
+
+**Design trade-off / common mistake.** Overly rigid partitions can strand idle capacity.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Distributed Locking
+
+**Concept.** Coordinate exclusive access across processes, commonly using leases and fencing tokens.
+
+**Concrete example.** An inventory worker obtains a lock token before processing a SKU.
+
+**Design trade-off / common mistake.** A lock that expires while work continues can allow concurrent actors.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Fencing Tokens
+
+**Concept.** Monotonically increasing tokens let a resource reject operations from stale lock holders.
+
+**Concrete example.** Storage accepts token 42 but rejects token 41.
+
+**Design trade-off / common mistake.** Only works if the protected resource checks the token.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Idempotency
+
+**Concept.** Repeating an operation has the same intended effect as applying it once.
+
+**Concrete example.** Use an idempotency key for payment creation and store its final result.
+
+**Design trade-off / common mistake.** Same request ID with different payload must be rejected or handled explicitly.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## Overload Handling
+
+**Concept.** Protect service capacity with admission control, shedding, bounded queues and backpressure.
+
+**Concrete example.** Return 429/503 with a retry hint when capacity is exhausted.
+
+**Design trade-off / common mistake.** Unbounded queues convert overload into high latency and memory exhaustion.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Rate Limiting
+
+**Concept.** Enforce a request budget per principal or service using token bucket, leaky bucket or sliding window.
+
+**Concrete example.** A token bucket allows bursts up to capacity while enforcing a refill rate.
+
+**Design trade-off / common mistake.** Per-instance limits are not a global limit without coordination.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## Backpressure
+
+**Concept.** Consumers signal or enforce a slower producer rate when they cannot keep up.
+
+**Concrete example.** A bounded queue blocks or rejects producers once full.
+
+**Design trade-off / common mistake.** Dropping work silently is not backpressure.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Saga Pattern
+
+<!-- animation:saga -->
+
+**Concept.** A saga coordinates a multi-service business transaction as a sequence of local transactions with compensating actions rather than one global ACID transaction.
+
+**Concrete example.** Reserve inventory, charge payment, then arrange shipment. If shipment fails, issue a refund and release inventory through compensating steps.
+
+**Design trade-off / common mistake.** Compensation is not always a perfect rollback, and steps can fail or be repeated. Persist saga state, correlate events, make handlers idempotent, and define manual recovery for irrecoverable cases.
+
+**Interview check.** Compare orchestration (central coordinator) with choreography (services react to events); discuss duplicate events, timeout uncertainty and business invariants.
+
+## Consensus Basics
+
+<!-- animation:raft -->
+
+**Concept.** Replicas agree on a sequence of decisions despite failures, under protocol assumptions.
+
+**Concrete example.** Raft commits log entries after a majority acknowledges them.
+
+**Design trade-off / common mistake.** Consensus does not eliminate network partitions or guarantee availability during them.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Further reading and attribution
+
+- [aws.amazon.com reference](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- [raft.github.io reference](https://raft.github.io/raft.pdf)
+- [www.cs.princeton.edu reference](https://www.cs.princeton.edu/courses/archive/fall16/cos418/docs/PaxosMadeSimple.pdf)
+
+**Image attribution:** Visual in this file was generated with Microsoft Copilot. The illustration is conceptual, not an exact implementation specification.
+
+**Scope:** Examples are educational, not production configuration defaults.
+`,"./context/system-design/02_Messaging_and_Kafka.md":`---
+slug: messaging-and-kafka
+title: Messaging and Kafka
+category: System Design
+description: Learn messaging fundamentals, Kafka architecture, delivery guarantees, and event-driven patterns.
+updated: Updated Aug 30, 2026 · 12 min read
+published: 2026-08-30
+author: Tushar Keshari
+order: 19
+---
+
+# Messaging and Kafka
+
+> Practical system-design notes with examples, failure modes, diagrams, and further reading. Each topic below is independently summarized, not copied from an article.
+
+![Messaging and Kafka overview](images/kafka.png)
+
+**Animation:** [Open the animated messaging and kafka walkthrough](animations/kafka.html). Animations are separate HTML because GitHub Markdown does not execute scripts.
+
+## Messaging Fundamentals
+
+**Concept.** A producer publishes messages and a consumer processes them asynchronously; brokers decouple their lifecycles.
+
+**Concrete example.** Order service emits OrderPlaced, email service reacts later.
+
+**Design trade-off / common mistake.** Delivery is not the same as successful business processing.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Kafka Architecture
+
+**Concept.** Kafka stores records in partitioned append-only logs managed by brokers, with leaders and replicas.
+
+**Concrete example.** A topic named orders has multiple partitions distributed across brokers.
+
+**Design trade-off / common mistake.** Ordering is per partition, not globally across the topic.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Partitions
+
+**Concept.** A topic is divided into ordered logs for throughput and parallelism.
+
+**Concrete example.** Hash orderId to a partition so events for the same order remain ordered.
+
+**Design trade-off / common mistake.** Changing partition counts can change key-to-partition mapping.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## Consumer Groups
+
+**Concept.** Consumers sharing a group ID split partition assignments; independent groups each consume the topic.
+
+**Concrete example.** Billing and analytics use different groups to read the same order events.
+
+**Design trade-off / common mistake.** Adding consumers beyond partitions may not increase parallelism.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## Offsets
+
+**Concept.** An offset identifies a record's position within a partition; a committed consumer offset marks progress.
+
+**Concrete example.** Commit after durable processing to avoid acknowledging unfinished work.
+
+**Design trade-off / common mistake.** Committing before processing risks message loss on failure.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## Delivery Guarantees
+
+**Concept.** At-most-once may lose events; at-least-once may duplicate; exactly-once requires carefully scoped transactions and sinks.
+
+**Concrete example.** A Kafka transaction can atomically write output records and consumed offsets for Kafka-to-Kafka processing.
+
+**Design trade-off / common mistake.** Exactly-once in Kafka does not automatically make external emails/payments exactly-once.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## Exactly Once
+
+**Concept.** Achieve one effective business outcome using transactional boundaries, idempotent consumers and deduplication.
+
+**Concrete example.** Unique eventId in the database prevents duplicate ledger insertion.
+
+**Design trade-off / common mistake.** Network retries can still repeat the handler invocation.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Ordering
+
+**Concept.** Kafka preserves append order within each partition; event-time order across producers is harder.
+
+**Concrete example.** Use customerId as key when all customer events need relative ordering.
+
+**Design trade-off / common mistake.** Parallel workers can reorder processing unless constrained.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Outbox Pattern
+
+**Concept.** Write business state and an outbox event in one database transaction, then publish asynchronously.
+
+**Concrete example.** Order row and OrderPlaced outbox row commit together.
+
+**Design trade-off / common mistake.** The publisher may resend, so consumers still need deduplication.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## Queue Processing
+
+**Concept.** Worker polls, handles, acknowledges and retries messages with visibility or offset control.
+
+**Concrete example.** Move poison messages to a dead-letter topic after bounded attempts.
+
+**Design trade-off / common mistake.** A dead-letter queue is a recovery workflow, not a garbage bin.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Dead Letter Queue
+
+**Concept.** Store messages that cannot be processed safely for inspection and replay.
+
+**Concrete example.** Malformed event is quarantined with error metadata.
+
+**Design trade-off / common mistake.** Avoid exposing sensitive payloads in error logs.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Stream Processing
+
+**Concept.** Continuous operations on event streams: map, filter, joins, aggregations and windows.
+
+**Concrete example.** Count purchases per five-minute event-time window.
+
+**Design trade-off / common mistake.** Late arrivals and watermark policy affect completeness.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Kafka Streams
+
+**Concept.** A Java library for stateful and stateless processing over Kafka topics.
+
+**Concrete example.** Aggregate order totals into a local state store backed by changelog topics.
+
+**Design trade-off / common mistake.** Stateful apps require careful partitioning and restoration.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Fanout
+
+**Concept.** Deliver the same event to multiple independent consumers or subscriptions.
+
+**Concrete example.** Inventory, search and notifications each receive OrderPlaced.
+
+**Design trade-off / common mistake.** Fanout increases downstream load and failure surfaces.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Pub/Sub
+
+**Concept.** Publishers address topics rather than individual subscribers.
+
+**Concrete example.** A product update event feeds search indexing and recommendations.
+
+**Design trade-off / common mistake.** Subscriptions have different replay/retention behavior across systems.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Event Sourcing
+
+**Concept.** Persist state changes as an event log and rebuild projections by replay.
+
+**Concrete example.** AccountOpened, MoneyDeposited and MoneyWithdrawn reconstruct balance.
+
+**Design trade-off / common mistake.** Event schemas and corrections become long-lived contracts.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Schema Registry
+
+**Concept.** Manage event schemas, versions and compatibility policies centrally.
+
+**Concrete example.** Add an optional field with a default in a compatible schema evolution.
+
+**Design trade-off / common mistake.** Compatibility rules depend on format and configured mode.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Backpressure
+
+**Concept.** Control lag by scaling consumers, batching, throttling producers or shedding nonessential work.
+
+**Concrete example.** Pause partitions while a dependent database recovers.
+
+**Design trade-off / common mistake.** More consumers cannot exceed partition parallelism in one group.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Lag Monitoring
+
+**Concept.** Track the difference between latest partition offsets and consumer progress plus processing time.
+
+**Concrete example.** Alert on sustained growing lag and oldest-event age.
+
+**Design trade-off / common mistake.** Offset lag alone does not measure end-to-end latency.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Event-Driven Architecture
+
+**Concept.** Services react to events, reducing synchronous coupling while increasing eventual consistency.
+
+**Concrete example.** OrderPlaced triggers shipping workflow.
+
+**Design trade-off / common mistake.** Plan for duplicate, missing, out-of-order and delayed events.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Further reading and attribution
+
+- [docs.confluent.io reference](https://docs.confluent.io/kafka/design/consumer-design.html)
+- [docs.confluent.io reference](https://docs.confluent.io/kafka/design/delivery-semantics.html)
+- [developer.confluent.io reference](https://developer.confluent.io/courses/architecture/consumer-group-protocol/)
+- [kafka.apache.org reference](https://kafka.apache.org/documentation/)
+
+**Image attribution:** Visual in this file was generated with Microsoft Copilot. The illustration is conceptual, not an exact implementation specification.
+
+**Scope:** Examples are educational, not production configuration defaults.
+`,"./context/system-design/03_System_Design_Foundations.md":`---
+slug: system-design-foundations
+title: System Design Foundations
+category: System Design
+description: Study the core requirements, scaling concepts, and architectural trade-offs behind system design.
+updated: Updated Sep 24, 2026 · 12 min read
+published: 2026-09-24
+author: Tushar Keshari
+order: 18
+---
+
+# System Design Foundations
+
+> Practical system-design notes with examples, failure modes, diagrams, and further reading. Each topic below is independently summarized, not copied from an article.
+
+![System Design Foundations overview](images/web.png)
+
+**Animation:** [Open the animated system design foundations walkthrough](animations/web.html). Animations are separate HTML because GitHub Markdown does not execute scripts.
+
+## Requirements
+
+**Concept.** Separate functional behavior from non-functional constraints and measurable SLOs.
+
+**Concrete example.** Design checkout: create orders; p99 under 300ms at stated load.
+
+**Design trade-off / common mistake.** Never choose a database before understanding access patterns.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## Functional & Non-Functional
+
+**Concept.** Functional requirements define behavior; non-functional ones define quality attributes and constraints.
+
+**Concrete example.** Functional: upload image; non-functional: durable storage and 99.9% availability.
+
+**Design trade-off / common mistake.** Vague words like fast or scalable are not testable.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Latency
+
+**Concept.** Elapsed time for one operation, often measured as a distribution.
+
+**Concrete example.** Measure request p50/p95/p99 separately for reads and writes.
+
+**Design trade-off / common mistake.** Average latency hides tail behavior.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## Throughput
+
+**Concept.** Completed operations or bytes per unit time.
+
+**Concrete example.** Measure successful requests/second under a defined workload.
+
+**Design trade-off / common mistake.** Throughput at saturation can drop as latency rises.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## p95/p99 Percentiles
+
+**Concept.** p99 is the value at or below which 99% of measured observations fall.
+
+**Concrete example.** If p99 is 800ms, 1% of requests are slower than about 800ms.
+
+**Design trade-off / common mistake.** Percentiles from separate services cannot simply be added.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## Bottlenecks
+
+**Concept.** The limiting resource or stage caps throughput.
+
+**Concrete example.** DB connection pool saturates before CPU reaches full use.
+
+**Design trade-off / common mistake.** Optimizing a non-bottleneck may not improve end-to-end performance.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Vertical vs Horizontal Scaling
+
+**Concept.** Scale up by enlarging one node; scale out by adding nodes and partitioning workload.
+
+**Concrete example.** Upgrade database memory vs add stateless API replicas.
+
+**Design trade-off / common mistake.** Stateful components need data distribution and coordination.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Stateless Services
+
+**Concept.** Requests do not depend on local process memory for durable session state.
+
+**Concrete example.** Keep session tokens externally verifiable and data in shared storage.
+
+**Design trade-off / common mistake.** Stateless application does not mean the system has no state.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## DNS
+
+**Concept.** Resolves names to addresses or other records through caches and authoritative servers.
+
+**Concrete example.** Client resolves api.example.com before opening a connection.
+
+**Design trade-off / common mistake.** DNS TTL is not instant failover and clients may cache differently.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## TCP/TLS
+
+**Concept.** TCP provides ordered reliable byte transport; TLS authenticates and encrypts the channel.
+
+**Concrete example.** HTTPS/1.1 and HTTP/2 typically run over TLS/TCP; HTTP/3 uses QUIC/UDP.
+
+**Design trade-off / common mistake.** TLS does not authorize application users by itself.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## HTTP
+
+**Concept.** A request-response application protocol with methods, status codes, headers and caching semantics.
+
+**Concrete example.** GET /products/7; POST /orders with idempotency key.
+
+**Design trade-off / common mistake.** GET should be safe; POST is not inherently idempotent.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Load Balancers
+
+**Concept.** Distribute traffic among healthy backends using policies and health checks.
+
+**Concrete example.** Route requests to healthy Spring Boot instances.
+
+**Design trade-off / common mistake.** Sticky sessions complicate scaling and failover.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## CDN
+
+**Concept.** Serve cacheable content from edge locations near users.
+
+**Concrete example.** Cache immutable JS assets with hashed filenames.
+
+**Design trade-off / common mistake.** Personalized content must not leak through shared caches.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Caching Basics
+
+**Concept.** Reuse expensive responses or computations in a cache for lower latency and backend load.
+
+**Concrete example.** Cache product catalog entries with a short TTL.
+
+**Design trade-off / common mistake.** Cache misses and stampedes can overload origin.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## TTL
+
+**Concept.** A time-to-live limits how long an entry is considered fresh.
+
+**Concrete example.** Expire a product listing after 60 seconds as a policy choice.
+
+**Design trade-off / common mistake.** TTL is a staleness budget, not immediate invalidation.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Cache Invalidation
+
+**Concept.** Update or remove cached data after authoritative state changes.
+
+**Concrete example.** Invalidate product:42 on update, or version keys.
+
+**Design trade-off / common mistake.** Concurrent writes can repopulate stale values.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Back-of-Envelope Estimation
+
+**Concept.** Approximate QPS, storage, bandwidth, memory and peak factors before designing.
+
+**Concrete example.** 1M requests/day is about 11.6 average requests/sec; peak can be much higher.
+
+**Design trade-off / common mistake.** State assumptions and units; avoid treating average as peak.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## QPS Estimation
+
+**Concept.** Queries per second approximates request volume per unit time.
+
+**Concrete example.** 2.4M daily queries / 86400 ≈ 27.8 average QPS.
+
+**Design trade-off / common mistake.** Separate read/write rates and traffic spikes.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## Storage Estimation
+
+**Concept.** Estimate records × bytes/record × retention × replication/overhead.
+
+**Concrete example.** 10M records × 1KB ≈ 10GB raw before indexes/replicas.
+
+**Design trade-off / common mistake.** Compression and indexing alter physical storage.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Bandwidth Estimation
+
+**Concept.** Transfer rate = requests/sec × average bytes transferred.
+
+**Concrete example.** 1000 req/s × 10KB ≈ 10MB/s payload before protocol overhead.
+
+**Design trade-off / common mistake.** Include response/request directions and peaks.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Further reading and attribution
+
+- [www.w3schools.com reference](https://www.w3schools.com/aws/aws_cloudessentials_ec2elasticloadbalancing.php)
+- [developer.mozilla.org reference](https://developer.mozilla.org/docs/Web/HTTP/Guides/Overview)
+- [developer.mozilla.org reference](https://developer.mozilla.org/docs/Web/HTTP/Guides/Caching)
+- [aws.amazon.com reference](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+
+**Image attribution:** Visual in this file was generated with Microsoft Copilot. The illustration is conceptual, not an exact implementation specification.
+
+**Scope:** Examples are educational, not production configuration defaults.
+`,"./context/system-design/04_Database_Design_and_Internals.md":`---
+slug: database-design-and-internals
+title: Database Design and Internals
+category: System Design
+description: Explore database schemas, indexing, transactions, storage engines, replication, and partitioning.
+updated: Updated Oct 19, 2026 · 12 min read
+published: 2026-10-19
+author: Tushar Keshari
+order: 17
+---
+
+# Database Design and Internals
+
+> Practical system-design notes with examples, failure modes, diagrams, and further reading. Each topic below is independently summarized, not copied from an article.
+
+![Database Design and Internals overview](images/database.png)
+
+**Animation:** [Open the animated database design and internals walkthrough](animations/database.html). Animations are separate HTML because GitHub Markdown does not execute scripts.
+
+## Data Modeling
+
+**Concept.** Translate access patterns and invariants into entities, relationships and constraints.
+
+**Concrete example.** Orders and order_items with foreign keys and monetary amounts.
+
+**Design trade-off / common mistake.** Model for correctness before premature denormalization.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Schema Design
+
+**Concept.** Define types, keys, nullability, checks, constraints and migration strategy.
+
+**Concrete example.** Use integer minor currency units or DECIMAL, not binary float, for money.
+
+**Design trade-off / common mistake.** Missing constraints allow invalid data even with application validation.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Normalization
+
+**Concept.** Reduce redundant data and update anomalies through well-defined relations.
+
+**Concrete example.** Separate customer details from repeated order rows.
+
+**Design trade-off / common mistake.** Joins have cost; denormalization can be justified for reads.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Access Patterns
+
+**Concept.** Start from the queries and mutations the application must perform.
+
+**Concrete example.** Find orders by customerId ordered by createdAt.
+
+**Design trade-off / common mistake.** An index on an unused column adds write overhead.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## SQL Internals
+
+**Concept.** Planner chooses scans, joins and access methods using statistics and costs.
+
+**Concrete example.** Use EXPLAIN ANALYZE to compare planned vs actual rows.
+
+**Design trade-off / common mistake.** SQL is declarative; textual query order is not execution order.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## WAL
+
+**Concept.** Write-ahead logging records changes before affected pages are durably flushed, supporting recovery.
+
+**Concrete example.** A commit is recorded in the log before data-page flush.
+
+**Design trade-off / common mistake.** WAL durability depends on database settings and storage guarantees.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## MVCC
+
+<!-- animation:mvcc -->
+
+**Concept.** Multi-version concurrency control allows transactions to read appropriate row versions under isolation rules.
+
+**Concrete example.** A long-running reader sees an older committed snapshot.
+
+**Design trade-off / common mistake.** Old versions require vacuum/garbage collection.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Query Execution
+
+**Concept.** The engine parses, plans and executes operators such as scans, filters, joins and sorts.
+
+**Concrete example.** EXPLAIN shows a nested-loop join vs hash join.
+
+**Design trade-off / common mistake.** An index is not always faster than a sequential scan.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## B-tree Indexes
+
+**Concept.** Balanced ordered indexes support equality and range lookups efficiently.
+
+**Concrete example.** CREATE INDEX ON orders(customer_id, created_at);
+
+**Design trade-off / common mistake.** Column order and selectivity affect usefulness.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## Composite Indexes
+
+**Concept.** Indexes spanning multiple columns help predicates that match leading keys and sorting.
+
+**Concrete example.** (customer_id, created_at) helps customer-specific recent orders.
+
+**Design trade-off / common mistake.** Index-only behavior depends on selected columns and visibility.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Covering Indexes
+
+**Concept.** Store extra referenced columns in an index to avoid some table reads.
+
+**Concrete example.** PostgreSQL INCLUDE(status) for a frequent query.
+
+**Design trade-off / common mistake.** Index-only scans still depend on visibility information.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## ACID Transactions
+
+**Concept.** Atomicity, consistency, isolation and durability describe transaction guarantees.
+
+**Concrete example.** Transfer money using a single transaction updating both accounts.
+
+**Design trade-off / common mistake.** ACID does not mean distributed transactions are free.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## Isolation Levels
+
+**Concept.** Define concurrent anomalies allowed; implementations differ by database.
+
+**Concrete example.** READ COMMITTED can see different committed data across statements.
+
+**Design trade-off / common mistake.** PostgreSQL READ UNCOMMITTED behaves as READ COMMITTED.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## Deadlocks
+
+**Concept.** Transactions wait cyclically for locks, so the database must abort a participant.
+
+**Concrete example.** T1 locks A then B while T2 locks B then A.
+
+**Design trade-off / common mistake.** Use consistent lock order and retry aborted transactions.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## SQL vs NoSQL
+
+**Concept.** Relational and non-relational databases offer different models and tradeoffs.
+
+**Concrete example.** Use relational constraints for payments; key-value access for sessions.
+
+**Design trade-off / common mistake.** NoSQL does not automatically mean faster or more scalable.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Replication
+
+**Concept.** Copy data to replicas for durability, availability and read scaling.
+
+**Concrete example.** Primary sends changes to read replicas.
+
+**Design trade-off / common mistake.** Asynchronous replicas can lag and lose recent acknowledged writes in some failure modes.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## Partitioning
+
+**Concept.** Split one logical table into smaller physical pieces by key or range.
+
+**Concrete example.** Partition logs by month to manage retention.
+
+**Design trade-off / common mistake.** Partition pruning depends on query predicates.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Sharding
+
+**Concept.** Distribute data across separate database instances or clusters.
+
+**Concrete example.** Hash tenantId to select a shard.
+
+**Design trade-off / common mistake.** Cross-shard joins and transactions become harder.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+**Think through:** (1) the normal flow, (2) a timeout or duplicate, (3) the recovery path, and (4) a monitoring signal that would reveal failure.
+
+## Hot Partitions
+
+**Concept.** Skewed traffic overloads one shard or partition despite spare capacity elsewhere.
+
+**Concrete example.** Celebrity user key receives most requests.
+
+**Design trade-off / common mistake.** Choose keys with adequate cardinality and avoid monotonically hot writes.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Connection Pools
+
+**Concept.** Reuse bounded database connections instead of opening one per request.
+
+**Concrete example.** Limit Spring Boot HikariCP pool per instance based on DB capacity.
+
+**Design trade-off / common mistake.** Total pool sizes across replicas can exhaust the DB.
+
+**Interview check.** What happens if a dependency fails midway through this operation? How would you measure correctness and performance?
+
+## Further reading and attribution
+
+- [www.postgresql.org reference](https://www.postgresql.org/docs/current/transaction-iso.html)
+- [www.postgresql.org reference](https://www.postgresql.org/docs/current/indexes.html)
+- [www.postgresql.org reference](https://www.postgresql.org/docs/current/mvcc.html)
+- [www.w3schools.com reference](https://www.w3schools.com/sql/)
+
+**Image attribution:** Visual in this file was generated with Microsoft Copilot. The illustration is conceptual, not an exact implementation specification.
+
+**Scope:** Examples are educational, not production configuration defaults.
+`,"./context/system-design/05_Core_Components.md":`---
+slug: core-components
+title: Core Components
+category: System Design
+description: Review APIs, caching, storage, search, notifications, authentication, observability, and rate limiting.
+updated: Updated Nov 13, 2026 · 12 min read
+published: 2026-11-13
+author: Tushar Keshari
+order: 16
+---
+
+# Core Components
+
+> Advanced system design learning guide based on the supplied handwritten topic list. Explanations are original educational summaries, not copied articles.
+
+![Core Components conceptual overview](images/core.png)
+
+[**Animated walkthrough**](animations/core.html) (open locally in a browser; GitHub Markdown cannot execute the animation).
+
+## API Design
+
+### What it means
+Define resource/operation contracts, errors, pagination and versioning.
+
+### Example in a real system
+An order API exposes POST /orders and GET /orders/{id}.
+
+### Trade-offs and failure modes
+Define idempotency and ownership checks before rollout.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## REST
+
+### What it means
+Represent resources with URIs, HTTP methods, status codes and cache semantics.
+
+### Example in a real system
+GET /products/42 retrieves a product representation.
+
+### Trade-offs and failure modes
+REST is an architectural style, not synonymous with JSON over HTTP.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## gRPC
+
+### What it means
+Contract-first remote calls with Protocol Buffers and unary or streaming RPCs.
+
+### Example in a real system
+Inventory service offers ReserveStock RPC to an internal caller.
+
+### Trade-offs and failure modes
+Set deadlines, handle versioning and do not assume network calls are local calls.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## API Gateway
+
+### What it means
+Central ingress for routing, authentication integration, throttling and aggregation.
+
+### Example in a real system
+Route /orders to order-service and /catalog to catalog-service.
+
+### Trade-offs and failure modes
+Avoid placing all business logic in the gateway.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Caching Systems
+
+### What it means
+Store reusable results near callers to reduce repeated work.
+
+### Example in a real system
+Redis caches product metadata while the DB remains authoritative.
+
+### Trade-offs and failure modes
+Plan invalidation, TTL, stampede control and privacy.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Redis
+
+### What it means
+In-memory data structure server used for caching, counters, queues and more.
+
+### Example in a real system
+Use SET with expiration for an ephemeral session lookup.
+
+### Trade-offs and failure modes
+Memory pressure, eviction policy and persistence mode matter.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Object Storage
+
+### What it means
+Store blobs addressed by keys, usually separate from transactional metadata.
+
+### Example in a real system
+Upload profile images to object storage and keep URLs/keys in SQL.
+
+### Trade-offs and failure modes
+Do not treat object storage as a low-latency relational database.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## File Processing
+
+### What it means
+Accept uploads, validate, scan and process asynchronously.
+
+### Example in a real system
+Upload -> object storage -> event -> thumbnail worker.
+
+### Trade-offs and failure modes
+Use size limits, safe file types and retryable jobs.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Search Systems
+
+### What it means
+Index documents for text retrieval, filtering and ranking.
+
+### Example in a real system
+Product search matches names, categories and price ranges.
+
+### Trade-offs and failure modes
+Search index is often eventually consistent with the source DB.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Elasticsearch
+
+### What it means
+Distributed search engine built on inverted indexes and shards.
+
+### Example in a real system
+Index product documents and query terms with filters.
+
+### Trade-offs and failure modes
+Plan mapping, refresh latency, shards and index lifecycle.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Notification System
+
+### What it means
+Deliver user-facing events via email, push or SMS with preferences.
+
+### Example in a real system
+Order shipped triggers an outbox event and notification worker.
+
+### Trade-offs and failure modes
+Use deduplication and provider retry budgets.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## WebSockets
+
+### What it means
+Maintain bidirectional communication for real-time client/server messages.
+
+### Example in a real system
+Live chat updates arrive over an authenticated WebSocket.
+
+### Trade-offs and failure modes
+Reconnect, heartbeat, backpressure and horizontal fanout need design.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Authentication
+
+### What it means
+Verify the identity of a caller.
+
+### Example in a real system
+Validate an OIDC login token before accepting a session.
+
+### Trade-offs and failure modes
+Identity proof is not permission to access every resource.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## OAuth & JWT
+
+### What it means
+OAuth 2.0 delegates authorization, while JWT is one possible signed token format.
+
+### Example in a real system
+API validates issuer, audience, expiry and signature of a JWT access token.
+
+### Trade-offs and failure modes
+OAuth and JWT are not interchangeable concepts.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Observability
+
+### What it means
+Use metrics, traces and logs to understand production behavior.
+
+### Example in a real system
+Trace a checkout request across gateway, order and payment services.
+
+### Trade-offs and failure modes
+High-cardinality labels and sensitive log data can be costly.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Metrics
+
+### What it means
+Aggregate measurements of traffic, errors, latency and saturation.
+
+### Example in a real system
+Monitor p99 latency and error rate per endpoint.
+
+### Trade-offs and failure modes
+Do not rely on CPU alone as a health signal.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Logging
+
+### What it means
+Record structured events with timestamps and correlation IDs.
+
+### Example in a real system
+Log orderId and traceId for failed order processing.
+
+### Trade-offs and failure modes
+Never log passwords, secrets or full payment details.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Distributed Tracing
+
+### What it means
+Track spans belonging to a request across services.
+
+### Example in a real system
+A checkout trace shows which dependency caused delay.
+
+### Trade-offs and failure modes
+Propagate trace context consistently.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Rate Limiter
+
+### What it means
+Enforce per-client or per-tenant traffic budgets.
+
+### Example in a real system
+Token bucket allows controlled bursts of API calls.
+
+### Trade-offs and failure modes
+Coordinate limits across instances when a global quota is needed.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## URL Shortener
+
+### What it means
+Map short identifiers to long URLs and redirect efficiently.
+
+### Example in a real system
+Generate a collision-resistant slug and store target URL.
+
+### Trade-offs and failure modes
+Protect against abusive destinations, enumeration and redirect loops.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Further reading
+
+- [https://grpc.io/docs/what-is-grpc/introduction/](https://grpc.io/docs/what-is-grpc/introduction/)
+- [https://developer.mozilla.org/docs/Web/API/WebSockets_API](https://developer.mozilla.org/docs/Web/API/WebSockets_API)
+- [https://opentelemetry.io/docs/concepts/signals/](https://opentelemetry.io/docs/concepts/signals/)
+- [https://www.w3schools.com/sql/](https://www.w3schools.com/sql/)
+
+**Visual attribution:** Visual in this file was generated with Microsoft Copilot. The illustration is conceptual; rely on the written explanation and primary documentation for exact behavior.
+`,"./context/system-design/06_Scalable_Patterns.md":`---
+slug: scalable-patterns
+title: Scalable Patterns
+category: System Design
+description: Study proven patterns for load balancing, sharding, replication, queues, and data distribution.
+updated: Updated Nov 18, 2026 · 12 min read
+published: 2026-11-18
+author: Tushar Keshari
+order: 15
+---
+
+# Scalable Patterns
+
+> Advanced system design learning guide based on the supplied handwritten topic list. Explanations are original educational summaries, not copied articles.
+
+![Scalable Patterns conceptual overview](images/patterns.png)
+
+[**Animated walkthrough**](animations/patterns.html) (open locally in a browser; GitHub Markdown cannot execute the animation).
+
+## Service Decomposition
+
+### What it means
+Split services around business capabilities and bounded contexts.
+
+### Example in a real system
+Order, billing and fulfillment own distinct data and operations.
+
+### Trade-offs and failure modes
+Splitting too early creates chatty synchronous dependencies.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Domain-Driven Design
+
+### What it means
+Model domain language, entities, aggregates and bounded contexts.
+
+### Example in a real system
+Order aggregate enforces its own item and status invariants.
+
+### Trade-offs and failure modes
+A bounded context is not automatically a deployable microservice.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Microservice Patterns
+
+### What it means
+Use service-owned data, resilience, discovery and asynchronous communication.
+
+### Example in a real system
+An order service emits an event after committing an order.
+
+### Trade-offs and failure modes
+Distributed operations introduce latency and consistency complexity.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Backend for Frontend
+
+### What it means
+Provide client-specific backend aggregation for web and mobile.
+
+### Example in a real system
+Mobile BFF returns compact product details while web BFF includes more.
+
+### Trade-offs and failure modes
+Avoid duplicating core business rules across BFFs.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Fanout & Aggregation
+
+### What it means
+Call multiple independent sources then combine results under a deadline.
+
+### Example in a real system
+Home feed combines recommendations, orders and alerts.
+
+### Trade-offs and failure modes
+One slow dependency can dominate tail latency without timeouts.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Workload Shaping
+
+### What it means
+Smooth, batch, prioritize or shed incoming work to match capacity.
+
+### Example in a real system
+Queue nonurgent image processing while checkout remains responsive.
+
+### Trade-offs and failure modes
+Unbounded queues hide overload instead of solving it.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Scheduling
+
+### What it means
+Execute periodic or delayed jobs with durable coordination.
+
+### Example in a real system
+Nightly cleanup and retry jobs run with lease ownership.
+
+### Trade-offs and failure modes
+Duplicate job execution is possible after failover.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Workflow Orchestration
+
+### What it means
+A coordinator drives a multi-step process and records its state.
+
+### Example in a real system
+Order workflow reserves stock, charges payment, schedules shipping.
+
+### Trade-offs and failure modes
+Every step needs retry, timeout and compensation rules.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Data Pipelines
+
+### What it means
+Move and transform data between operational and analytical systems.
+
+### Example in a real system
+CDC from orders DB feeds a warehouse.
+
+### Trade-offs and failure modes
+Schema evolution, replays and lag must be observable.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Materialized Views
+
+### What it means
+Precompute a query result for faster reads.
+
+### Example in a real system
+Daily revenue totals updated from order events.
+
+### Trade-offs and failure modes
+Views may lag behind writes and need rebuild strategies.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## CQRS
+
+<!-- animation:cqrs -->
+
+### What it means
+Separate command/write responsibilities from query/read representations.
+
+### Example in a real system
+Order commands update SQL while search reads a projection.
+
+### Trade-offs and failure modes
+CQRS need not mean two physical databases.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Multi-Tenant Architecture
+
+### What it means
+Serve multiple customers while isolating data, compute and quotas.
+
+### Example in a real system
+Tenant ID scopes every data access and cache key.
+
+### Trade-offs and failure modes
+A shared DB must enforce isolation in every query path.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Strangler Pattern
+
+### What it means
+Incrementally route functionality from a legacy system to a replacement.
+
+### Example in a real system
+Move catalog endpoints behind a facade while checkout stays legacy.
+
+### Trade-offs and failure modes
+Avoid indefinite dual ownership of data.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Anti-Corruption Layer
+
+### What it means
+Translate between incompatible domain models without leaking legacy semantics.
+
+### Example in a real system
+Adapter maps legacy customer codes to a modern customer domain.
+
+### Trade-offs and failure modes
+Do not merely forward legacy DTOs into the new domain.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Sidecar Pattern
+
+### What it means
+Run a helper alongside an application for cross-cutting concerns.
+
+### Example in a real system
+A proxy sidecar handles telemetry and service-to-service traffic.
+
+### Trade-offs and failure modes
+Sidecars consume resources and can add latency.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Service Mesh
+
+### What it means
+Manage service-to-service traffic policy and observability via a data plane.
+
+### Example in a real system
+Apply mTLS and traffic splitting to internal calls.
+
+### Trade-offs and failure modes
+A mesh does not automatically secure application authorization.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Choreography vs Orchestration
+
+### What it means
+Choreography reacts to events while orchestration coordinates explicit steps.
+
+### Example in a real system
+OrderPlaced triggers independent inventory and billing consumers.
+
+### Trade-offs and failure modes
+Complex event chains can be hard to trace and compensate.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## API Composition
+
+### What it means
+Aggregate responses from multiple services into a client-facing view.
+
+### Example in a real system
+Product detail API combines catalog, stock and review summaries.
+
+### Trade-offs and failure modes
+Use partial responses or fallbacks for optional dependencies.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Database per Service
+
+### What it means
+Each service owns its persistence contract and schema.
+
+### Example in a real system
+Billing does not query order DB tables directly.
+
+### Trade-offs and failure modes
+Cross-service joins become API or projection problems.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Event-Driven Pattern
+
+### What it means
+Communicate state changes asynchronously through durable events.
+
+### Example in a real system
+PaymentCaptured event triggers receipt generation.
+
+### Trade-offs and failure modes
+Handle duplicates, ordering and eventual consistency.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Further reading
+
+- [https://learn.microsoft.com/en-us/azure/architecture/microservices/design/patterns](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/patterns)
+- [https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)
+- [https://learn.microsoft.com/en-us/azure/architecture/patterns/saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)
+
+**Visual attribution:** Visual in this file was generated with Microsoft Copilot. The illustration is conceptual; rely on the written explanation and primary documentation for exact behavior.
+`,"./context/system-design/07_Infrastructure_and_Cloud.md":`---
+slug: infrastructure-and-cloud
+title: Infrastructure and Cloud
+category: System Design
+description: Learn infrastructure, cloud, containers, orchestration, networking, and deployment concepts.
+updated: Updated Nov 28, 2026 · 12 min read
+published: 2026-11-28
+author: Tushar Keshari
+order: 14
+---
+
+# Infrastructure and Cloud
+
+> Advanced system design learning guide based on the supplied handwritten topic list. Explanations are original educational summaries, not copied articles.
+
+![Infrastructure and Cloud conceptual overview](images/infra.png)
+
+[**Animated walkthrough**](animations/infra.html) (open locally in a browser; GitHub Markdown cannot execute the animation).
+
+## Compute & Infra
+
+### What it means
+Select compute, networking and storage based on workload requirements.
+
+### Example in a real system
+Run stateless API replicas separately from durable databases.
+
+### Trade-offs and failure modes
+Capacity planning includes peak load and failure headroom.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Containers
+
+### What it means
+Package an application with runtime dependencies in isolated processes.
+
+### Example in a real system
+Ship a Spring Boot application in a container image.
+
+### Trade-offs and failure modes
+Containers share the host kernel and are not full VMs.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Kubernetes
+
+### What it means
+Declaratively schedule and manage containerized workloads.
+
+### Example in a real system
+Deployment manages replicas, Service exposes stable routing.
+
+### Trade-offs and failure modes
+Understand readiness, resource requests and control-plane dependencies.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Deployment Strategies
+
+### What it means
+Choose rollout policy balancing speed, risk and rollback.
+
+### Example in a real system
+Rolling update replaces a subset of pods at a time.
+
+### Trade-offs and failure modes
+Backward-compatible database migrations are essential.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Blue-Green Deployment
+
+### What it means
+Maintain old and new environments then switch traffic.
+
+### Example in a real system
+Route production to green after smoke tests.
+
+### Trade-offs and failure modes
+Database schema and state changes may make rollback hard.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Canary Release
+
+### What it means
+Send a small share of traffic to a new version and compare metrics.
+
+### Example in a real system
+Route 5% of traffic to a candidate release.
+
+### Trade-offs and failure modes
+Small samples and uneven user cohorts can mislead.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## CI/CD
+
+### What it means
+Automate build, test, security checks and deployment promotion.
+
+### Example in a real system
+Commit triggers unit tests, image scan and staging deployment.
+
+### Trade-offs and failure modes
+Protect secrets and artifact provenance.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Release Engineering
+
+### What it means
+Version, sign, promote and roll back immutable artifacts.
+
+### Example in a real system
+Deploy the same tested container digest across environments.
+
+### Trade-offs and failure modes
+Avoid rebuilding different binaries for production.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Observability
+
+### What it means
+Correlate metrics, logs and traces to diagnose production issues.
+
+### Example in a real system
+A dashboard links error spikes to a recent deployment.
+
+### Trade-offs and failure modes
+Alert on user impact rather than every noisy metric.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Incident Management
+
+### What it means
+Coordinate detection, triage, mitigation, communication and learning.
+
+### Example in a real system
+Incident commander delegates rollback and customer updates.
+
+### Trade-offs and failure modes
+Prioritize restoration over assigning blame.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Performance Engineering
+
+### What it means
+Profile hotspots and benchmark representative workloads.
+
+### Example in a real system
+Use flame graphs to find CPU hotspots in serialization.
+
+### Trade-offs and failure modes
+Microbenchmarks can miss real DB and network bottlenecks.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Profiling
+
+### What it means
+Measure where CPU, memory, allocation and I/O time is spent.
+
+### Example in a real system
+Profile a slow Java endpoint under representative load.
+
+### Trade-offs and failure modes
+Instrumentation overhead and sampling affect results.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Cloud Architecture
+
+### What it means
+Design with managed services, regions, networks and shared responsibility.
+
+### Example in a real system
+Place app replicas across availability zones.
+
+### Trade-offs and failure modes
+Do not assume one zone equals disaster recovery.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Cost Optimization
+
+### What it means
+Track compute, storage, transfer and managed-service costs against usage.
+
+### Example in a real system
+Right-size idle workers and expire obsolete objects.
+
+### Trade-offs and failure modes
+Cost cuts must respect reliability and security objectives.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Production Operations
+
+### What it means
+Run services with deploy, backup, access, monitoring and runbooks.
+
+### Example in a real system
+On-call can roll back a failed release using a tested procedure.
+
+### Trade-offs and failure modes
+Operational toil grows without automation.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## On-Call
+
+### What it means
+Assign responsibility for responding to actionable alerts.
+
+### Example in a real system
+Primary on-call handles paging with escalation path.
+
+### Trade-offs and failure modes
+Excessive alerts cause fatigue and missed incidents.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Runbooks
+
+### What it means
+Document concrete detection, diagnosis, mitigation and verification steps.
+
+### Example in a real system
+A DB saturation runbook checks pool, queries and replicas.
+
+### Trade-offs and failure modes
+Keep runbooks tested and current.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Infrastructure as Code
+
+### What it means
+Declare cloud resources in versioned and reviewable configuration.
+
+### Example in a real system
+Terraform provisions networking and compute with approvals.
+
+### Trade-offs and failure modes
+Protect state files and prevent configuration drift.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Service Discovery
+
+### What it means
+Resolve service identity to current healthy endpoints.
+
+### Example in a real system
+Kubernetes DNS resolves an internal Service name.
+
+### Trade-offs and failure modes
+Discovery is not the same as readiness or load balancing.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Config Management
+
+### What it means
+Distribute versioned nonsecret configuration safely.
+
+### Example in a real system
+Feature flag toggles a background processor without redeploy.
+
+### Trade-offs and failure modes
+Keep secrets out of plain configuration and logs.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Further reading
+
+- [https://kubernetes.io/docs/concepts/workloads/controllers/deployment/](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+- [https://kubernetes.io/docs/concepts/workloads/pods/probes/](https://kubernetes.io/docs/concepts/workloads/pods/probes/)
+- [https://kubernetes.io/docs/concepts/workloads/autoscaling/](https://kubernetes.io/docs/concepts/workloads/autoscaling/)
+- [https://opentelemetry.io/docs/concepts/signals/](https://opentelemetry.io/docs/concepts/signals/)
+
+**Visual attribution:** Visual in this file was generated with Microsoft Copilot. The illustration is conceptual; rely on the written explanation and primary documentation for exact behavior.
+`,"./context/system-design/08_Advanced_Distributed_Systems.md":`---
+slug: advanced-distributed-systems
+title: Advanced Distributed Systems
+category: System Design
+description: Advanced notes on distributed transactions, consistency, clocks, consensus, streaming, and coordination.
+updated: Updated Dec 3, 2026 · 12 min read
+published: 2026-12-03
+author: Tushar Keshari
+order: 13
+---
+
+# Advanced Distributed Systems
+
+> Advanced system design learning guide based on the supplied handwritten topic list. Explanations are original educational summaries, not copied articles.
+
+![Advanced Distributed Systems conceptual overview](images/advanced.png)
+
+[**Animated walkthrough**](animations/advanced.html) (open locally in a browser; GitHub Markdown cannot execute the animation).
+
+## Raft & Paxos
+
+### What it means
+Consensus protocols let replicas agree on decisions despite certain failures.
+
+### Example in a real system
+Raft leader replicates log entries and commits via majority.
+
+### Trade-offs and failure modes
+Liveness requires quorum; network partitions cannot be wished away.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Distributed Coordination
+
+### What it means
+Coordinate membership, leadership and shared state across nodes.
+
+### Example in a real system
+A job scheduler uses leader election to avoid duplicate assignment.
+
+### Trade-offs and failure modes
+Lease expiry and process pauses can create stale actors.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Multi-Region Systems
+
+### What it means
+Replicate services and data across regions for latency and resilience.
+
+### Example in a real system
+Route users to a nearby region with failover policy.
+
+### Trade-offs and failure modes
+Cross-region writes raise latency and conflict complexity.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Conflict Resolution
+
+### What it means
+Merge concurrent updates according to explicit business semantics.
+
+### Example in a real system
+A shopping cart may merge item additions across replicas.
+
+### Trade-offs and failure modes
+Last-write-wins can discard valid concurrent updates.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## CRDTs
+
+### What it means
+Conflict-free replicated data types merge concurrent changes using algebraic properties.
+
+### Example in a real system
+A grow-only counter merges increments from multiple replicas.
+
+### Trade-offs and failure modes
+Not every business invariant can be expressed as a CRDT.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Specialized Consistency
+
+### What it means
+Choose guarantees like causal, linearizable or bounded staleness per operation.
+
+### Example in a real system
+Chat messages preserve causal replies while presence may lag.
+
+### Trade-offs and failure modes
+Stronger guarantees can cost availability or latency.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Advanced Partitioning
+
+### What it means
+Choose partition keys, ranges, consistent hashing and rebalancing strategy.
+
+### Example in a real system
+Distribute customer records by hashed tenant ID.
+
+### Trade-offs and failure modes
+Skew and repartitioning can dominate operational cost.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Distributed Data
+
+### What it means
+Maintain datasets across nodes using replication, partitioning and metadata.
+
+### Example in a real system
+Shard orders by customer and replicate each shard.
+
+### Trade-offs and failure modes
+Cross-shard joins and transactions need special handling.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Geo-Replication
+
+### What it means
+Replicate data between distant locations synchronously or asynchronously.
+
+### Example in a real system
+Async replica in another region supports recovery.
+
+### Trade-offs and failure modes
+Replication lag can violate read-your-writes.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Clock Sync
+
+### What it means
+Synchronize physical clocks approximately using time protocols.
+
+### Example in a real system
+Servers use NTP for log correlation.
+
+### Trade-offs and failure modes
+Physical clocks can drift or jump; do not infer causal order from timestamps alone.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Vector Clock
+
+<!-- animation:vector-clock -->
+
+### What it means
+Track causal relationships using per-node logical counters.
+
+### Example in a real system
+Detect concurrent edits rather than arbitrarily overwriting.
+
+### Trade-offs and failure modes
+Vector size grows with participants and does not order all events.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Advanced Distributed Locks
+
+### What it means
+Use leases, fencing tokens and ownership checks for safe exclusivity.
+
+### Example in a real system
+A worker writes with a monotonically increasing fencing token.
+
+### Trade-offs and failure modes
+A lease alone cannot stop a paused old owner.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Leader Leases
+
+### What it means
+Use time-bounded leadership to reduce coordination overhead.
+
+### Example in a real system
+Leader serves reads while lease remains valid under protocol assumptions.
+
+### Trade-offs and failure modes
+Clock and pause assumptions are safety-critical.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Gossip Protocols
+
+### What it means
+Nodes periodically exchange membership or state information with peers.
+
+### Example in a real system
+Cluster nodes disseminate health information without central polling.
+
+### Trade-offs and failure modes
+Gossip is eventually convergent, not consensus.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Consistent Hashing
+
+### What it means
+Map keys and nodes onto a ring to limit remapping on membership changes.
+
+### Example in a real system
+Cache keys migrate only partially when a node joins.
+
+### Trade-offs and failure modes
+Virtual nodes and uneven key popularity still need attention.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Bloom Filters
+
+### What it means
+Probabilistic set membership supports false positives but no false negatives under standard assumptions.
+
+### Example in a real system
+Avoid disk lookup when a key is definitely absent.
+
+### Trade-offs and failure modes
+False positives still require authoritative verification.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Distributed ID Generation
+
+### What it means
+Create unique IDs across nodes using UUIDs or coordinated/time-based schemes.
+
+### Example in a real system
+Generate sortable IDs without a single database sequence.
+
+### Trade-offs and failure modes
+Clock rollback and node-ID collisions matter in time-based IDs.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Specialized Architecture
+
+### What it means
+Choose designs driven by workload shape such as OLAP, real-time or graph processing.
+
+### Example in a real system
+Search, stream analytics and transactional APIs use distinct storage patterns.
+
+### Trade-offs and failure modes
+Avoid using one tool for every access pattern.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Edge Computing
+
+### What it means
+Run compute near data sources or users to reduce latency and transfer.
+
+### Example in a real system
+Process IoT telemetry locally before cloud aggregation.
+
+### Trade-offs and failure modes
+Edge nodes may be intermittently connected and resource constrained.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Emerging Topics
+
+### What it means
+Evaluate new architecture approaches through workload and failure assumptions.
+
+### Example in a real system
+Assess serverless, vector retrieval or WASM edge execution with benchmarks.
+
+### Trade-offs and failure modes
+Novelty alone is not evidence of fit.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Further reading
+
+- [https://raft.github.io/raft.pdf](https://raft.github.io/raft.pdf)
+- [https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)
+- [https://www.cs.princeton.edu/courses/archive/fall16/cos418/docs/PaxosMadeSimple.pdf](https://www.cs.princeton.edu/courses/archive/fall16/cos418/docs/PaxosMadeSimple.pdf)
+
+**Visual attribution:** Visual in this file was generated with Microsoft Copilot. The illustration is conceptual; rely on the written explanation and primary documentation for exact behavior.
+`,"./context/system-design/09_Reliability_and_Availability.md":`---
+slug: reliability-and-availability
+title: Reliability and Availability
+category: System Design
+description: Understand reliability engineering, redundancy, failover, incident response, and capacity planning.
+updated: Updated Dec 8, 2026 · 12 min read
+published: 2026-12-08
+author: Tushar Keshari
+order: 12
+---
+
+# Reliability and Availability
+
+> Advanced system design learning guide based on the supplied handwritten topic list. Explanations are original educational summaries, not copied articles.
+
+![Reliability and Availability conceptual overview](images/reliability.png)
+
+[**Animated walkthrough**](animations/reliability.html) (open locally in a browser; GitHub Markdown cannot execute the animation).
+
+## Reliability Engineering
+
+### What it means
+Design systems to meet measurable user-facing behavior under failures.
+
+### Example in a real system
+Track checkout success rate rather than only host uptime.
+
+### Trade-offs and failure modes
+Reliability is not equivalent to raw infrastructure availability.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## SLO & SLI
+
+### What it means
+An SLI is a measured indicator
+
+### Example in a real system
+ an SLO is its target.
+
+### Trade-offs and failure modes
+Target 99.9% successful checkout requests over 30 days.;Choose indicators tied to user experience.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Error Budgets
+
+### What it means
+The allowed unreliability implied by an SLO guides release risk.
+
+### Example in a real system
+A 99.9% success SLO permits 0.1% failed eligible events.
+
+### Trade-offs and failure modes
+Budget policy must define the measurement window and exclusions.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## High Availability
+
+### What it means
+Reduce downtime using redundancy, failover and fault isolation.
+
+### Example in a real system
+Run API replicas in multiple availability zones.
+
+### Trade-offs and failure modes
+HA does not automatically protect against data corruption.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Redundancy
+
+### What it means
+Add independent components to survive failures.
+
+### Example in a real system
+Replicate stateless workers and storage.
+
+### Trade-offs and failure modes
+Correlated failures can defeat identical redundant copies.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Failover
+
+### What it means
+Move service from unhealthy to healthy capacity.
+
+### Example in a real system
+Route traffic away from a failed zone.
+
+### Trade-offs and failure modes
+Verify data freshness and avoid oscillating traffic.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Disaster Recovery
+
+### What it means
+Restore service after region loss, corruption or destructive events.
+
+### Example in a real system
+Recover database from an immutable backup in another region.
+
+### Trade-offs and failure modes
+Backups without restore drills are unproven.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## RPO & RTO
+
+### What it means
+RPO bounds acceptable lost data
+
+### Example in a real system
+ RTO bounds acceptable recovery time.
+
+### Trade-offs and failure modes
+Choose targets based on business impact analysis.;Do not promise zero without a design that can deliver it.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Backups
+
+### What it means
+Create recoverable copies with retention and access protection.
+
+### Example in a real system
+Encrypted snapshots plus tested point-in-time restore.
+
+### Trade-offs and failure modes
+Replication is not a replacement for backups.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Multi-AZ Design
+
+### What it means
+Place independent replicas across failure domains in a region.
+
+### Example in a real system
+App replicas in two zones with resilient database deployment.
+
+### Trade-offs and failure modes
+Shared dependencies can still be single points of failure.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Chaos Testing
+
+### What it means
+Inject controlled faults to validate assumptions and recovery.
+
+### Example in a real system
+Kill one replica while monitoring user-facing error rate.
+
+### Trade-offs and failure modes
+Set abort conditions and avoid uncontrolled production experiments.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Capacity Planning
+
+### What it means
+Estimate future peak demand and reserve failure headroom.
+
+### Example in a real system
+Provision enough capacity for one-zone failure.
+
+### Trade-offs and failure modes
+Average traffic understates spikes.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Resilience Testing
+
+### What it means
+Exercise retries, timeouts, degradation and recovery under load.
+
+### Example in a real system
+Delay a payment dependency and inspect checkout behavior.
+
+### Trade-offs and failure modes
+Test the full recovery path, not only initial failure.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Graceful Degradation
+
+### What it means
+Keep essential features functioning when optional components fail.
+
+### Example in a real system
+Show checkout without recommendations if ranking is down.
+
+### Trade-offs and failure modes
+Never silently weaken security or payment correctness.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Health Checks
+
+### What it means
+Distinguish startup, liveness and readiness checks.
+
+### Example in a real system
+Readiness fails when a pod cannot accept requests.
+
+### Trade-offs and failure modes
+Liveness should not restart pods for every transient dependency failure.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Auto-Scaling
+
+### What it means
+Adjust capacity based on observed demand or resource usage.
+
+### Example in a real system
+HPA adds replicas as CPU load rises.
+
+### Trade-offs and failure modes
+Scaling cannot instantly solve DB bottlenecks.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Incident Response
+
+### What it means
+Detect, assess, mitigate, communicate and document production incidents.
+
+### Example in a real system
+Roll back a faulty release and preserve timeline.
+
+### Trade-offs and failure modes
+Have a clear incident commander and escalation path.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Postmortems
+
+### What it means
+Analyze contributing factors and prevention without blame.
+
+### Example in a real system
+Document detection gap and corrective action owner.
+
+### Trade-offs and failure modes
+Avoid stopping at human error as root cause.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Load Testing
+
+### What it means
+Measure behavior under expected and peak workloads.
+
+### Example in a real system
+Replay representative request mixes before a launch.
+
+### Trade-offs and failure modes
+Synthetic loads may miss data skew and cache misses.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Throttling
+
+### What it means
+Intentionally limit requests or work to protect capacity.
+
+### Example in a real system
+Return 429 to excess clients and 503 during overload.
+
+### Trade-offs and failure modes
+Communicate retry hints and enforce fairness.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Further reading
+
+- [https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_objective_defined_recovery.html](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_objective_defined_recovery.html)
+- [https://kubernetes.io/docs/concepts/workloads/pods/probes/](https://kubernetes.io/docs/concepts/workloads/pods/probes/)
+- [https://opentelemetry.io/docs/concepts/observability-primer/](https://opentelemetry.io/docs/concepts/observability-primer/)
+
+**Visual attribution:** Visual in this file was generated with Microsoft Copilot. The illustration is conceptual; rely on the written explanation and primary documentation for exact behavior.
+`,"./context/system-design/10_Security_and_Privacy.md":`---
+slug: security-and-privacy
+title: Security and Privacy
+category: System Design
+description: Explore application security, identity, secrets, threat modeling, privacy, and compliance.
+updated: Updated Dec 14, 2026 · 12 min read
+published: 2026-12-14
+author: Tushar Keshari
+order: 11
+---
+
+# Security and Privacy
+
+> Advanced system design learning guide based on the supplied handwritten topic list. Explanations are original educational summaries, not copied articles.
+
+![Security and Privacy conceptual overview](images/security.png)
+
+[**Animated walkthrough**](animations/security.html) (open locally in a browser; GitHub Markdown cannot execute the animation).
+
+## Security Fundamentals
+
+### What it means
+Protect confidentiality, integrity and availability using defense in depth.
+
+### Example in a real system
+Threat model a checkout API and enforce least privilege.
+
+### Trade-offs and failure modes
+Security must be designed throughout the lifecycle.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Authentication
+
+### What it means
+Verify a caller identity with credentials or federated protocols.
+
+### Example in a real system
+OIDC login establishes a user identity.
+
+### Trade-offs and failure modes
+Authentication is not authorization.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Authorization
+
+### What it means
+Check permissions for each resource and operation.
+
+### Example in a real system
+User can read only their own order unless explicitly delegated.
+
+### Trade-offs and failure modes
+Never rely solely on hidden UI controls.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## OAuth 2.0
+
+### What it means
+Framework for delegated authorization via access tokens and scopes.
+
+### Example in a real system
+A mobile app receives scoped access to an API.
+
+### Trade-offs and failure modes
+Use appropriate flows and validate redirect URIs.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## JWT
+
+### What it means
+A compact claims format that can be signed and optionally encrypted.
+
+### Example in a real system
+Validate JWT issuer, audience, algorithm and expiration.
+
+### Trade-offs and failure modes
+Do not trust decoded claims without verifying signature and policy.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## API Security
+
+### What it means
+Protect APIs against broken access control, injection and resource exhaustion.
+
+### Example in a real system
+Check object ownership on GET /orders/{id}.
+
+### Trade-offs and failure modes
+Per-object authorization is mandatory even with valid tokens.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Encryption in Transit
+
+### What it means
+Protect communications with TLS and certificate validation.
+
+### Example in a real system
+Use HTTPS between client and gateway and mTLS where appropriate.
+
+### Trade-offs and failure modes
+Encryption does not fix weak access control.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Encryption at Rest
+
+### What it means
+Encrypt stored data and manage keys with access policies.
+
+### Example in a real system
+Encrypt database volumes and backups.
+
+### Trade-offs and failure modes
+Protect keys separately and rotate as required.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Secrets Management
+
+### What it means
+Store credentials and keys in managed secret stores with rotation.
+
+### Example in a real system
+Fetch DB credentials at runtime using workload identity.
+
+### Trade-offs and failure modes
+Do not commit secrets to Git or print them in logs.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Data Privacy
+
+### What it means
+Minimize, classify, retain and delete personal data appropriately.
+
+### Example in a real system
+Store only needed profile fields and set deletion workflows.
+
+### Trade-offs and failure modes
+Backups and analytics copies may also contain personal data.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## GDPR
+
+### What it means
+EU data protection framework governing lawful processing and data-subject rights.
+
+### Example in a real system
+Document retention purpose and implement deletion workflows.
+
+### Trade-offs and failure modes
+Legal obligations depend on context and jurisdiction.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## PII Handling
+
+### What it means
+Identify and protect personally identifiable information throughout data flows.
+
+### Example in a real system
+Mask phone numbers in logs and restrict export access.
+
+### Trade-offs and failure modes
+Hashing is not always anonymization.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Tenant Isolation
+
+### What it means
+Prevent one tenant from accessing another tenant's data and resources.
+
+### Example in a real system
+Scope SQL queries and cache keys by authenticated tenant ID.
+
+### Trade-offs and failure modes
+Never trust tenant ID supplied by a caller without verification.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## RBAC
+
+### What it means
+Assign permissions to roles, then roles to subjects.
+
+### Example in a real system
+Support agent role can view tickets but not payment credentials.
+
+### Trade-offs and failure modes
+Roles can proliferate and still need object-level checks.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Audit Logs
+
+### What it means
+Record security-sensitive actions with actor, target and outcome.
+
+### Example in a real system
+Record administrative permission changes in tamper-resistant storage.
+
+### Trade-offs and failure modes
+Avoid storing secrets in audit events.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## OWASP Top 10
+
+### What it means
+Use published risk categories to prioritize common web/API security weaknesses.
+
+### Example in a real system
+Test object-level authorization and resource limits.
+
+### Trade-offs and failure modes
+A checklist is not a substitute for threat modeling.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Abuse Prevention
+
+### What it means
+Limit automated misuse and protect sensitive business workflows.
+
+### Example in a real system
+Throttle signup and verify suspicious traffic.
+
+### Trade-offs and failure modes
+Do not block legitimate users solely on naive IP rules.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## DDoS Protection
+
+### What it means
+Absorb or filter volumetric and application-layer malicious traffic.
+
+### Example in a real system
+Use edge protection and rate limits while preserving origin capacity.
+
+### Trade-offs and failure modes
+Application bottlenecks can remain even behind a CDN.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Input Validation
+
+### What it means
+Validate type, length, format and business constraints on untrusted input.
+
+### Example in a real system
+Reject invalid order quantities before database write.
+
+### Trade-offs and failure modes
+Use parameterized queries and output encoding as separate protections.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Compliance
+
+### What it means
+Meet applicable legal, contractual and industry control obligations.
+
+### Example in a real system
+Maintain access reviews and evidence of retention controls.
+
+### Trade-offs and failure modes
+Requirements vary by sector and region.
+
+### Design checklist
+- Define the correctness requirement and which component owns the state.
+- Identify the timeout, duplicate, partial-failure, and recovery paths.
+- Specify a metric or test that verifies the intended behavior.
+
+## Further reading
+
+- [https://api-security.owasp.org/editions/2023/en/0x11-t10/](https://api-security.owasp.org/editions/2023/en/0x11-t10/)
+- [https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-multitenant/enforcing-tenant-isolation.html](https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-multitenant/enforcing-tenant-isolation.html)
+- [https://www.w3schools.com/cybersecurity/](https://www.w3schools.com/cybersecurity/)
+
+**Visual attribution:** Visual in this file was generated with Microsoft Copilot. The illustration is conceptual; rely on the written explanation and primary documentation for exact behavior.
+`})).map(([e,t])=>{let{metadata:n,content:r}=function(e){if(!e.startsWith(`---`))return{metadata:{},content:e};let t=e.split(/^---\s*$/m);if(t.length<3)return{metadata:{},content:e};let n={};return t[1].trim().split(`
+`).forEach(e=>{let t=e.indexOf(`:`);if(t===-1)return;let r=e.slice(0,t).trim(),i=e.slice(t+1).trim();(i.startsWith(`"`)&&i.endsWith(`"`)||i.startsWith(`'`)&&i.endsWith(`'`))&&(i=i.slice(1,-1)),n[r]=i}),{metadata:n,content:t.slice(2).join(`---`).trimStart()}}(t),i=n.slug||e.split(`/`).pop().replace(/\.md$/,``).toLowerCase().replace(/[^a-z0-9]+/g,`-`).replace(/(^-|-$)/g,``);return{slug:i,title:n.title||i.replace(/-/g,` `),category:n.category||`Article`,description:n.description||``,updated:n.updated||``,published:n.published||``,author:n.author||`Tushar Keshari`,order:Number(n.order||0),draft:n.draft===`true`,content:r,contents:function(e){return[...e.matchAll(/^##\s+(.+)$/gm)].map(e=>{let t=e[1].trim();return[t,`#${t.toLowerCase().replace(/[^a-z0-9]+/g,`-`).replace(/(^-|-$)/g,``)}`]})}(r)}}).filter(e=>!e.draft).sort((e,t)=>{let n=Date.parse(t.published)-Date.parse(e.published);return!Number.isNaN(n)&&n!==0?n:t.order-e.order});function ew(){let{slug:e}=function(){let{matches:e}=v.useContext(wt);return e[e.length-1]?.params??{}}(),t=function(e){return EC.find(t=>t.slug===e)}(e);return t?L.jsx(`div`,{className:`min-h-screen bg-slate-50 text-slate-700 transition-colors duration-300 dark:bg-[#090e1a] dark:text-slate-300`,children:L.jsxs(`main`,{className:`mx-auto max-w-[1180px] px-5 pb-24 pt-7`,children:[L.jsxs(`div`,{className:`mb-9 flex items-center gap-2 text-xs text-slate-400`,"aria-label":`Breadcrumb`,children:[L.jsx(xr,{className:`no-underline hover:text-blue-500`,to:`/`,children:`Home`}),L.jsx(`span`,{children:`/`}),L.jsx(xr,{className:`no-underline hover:text-blue-500`,to:`/posts`,children:`Posts`}),L.jsx(`span`,{children:`/`}),L.jsx(`span`,{children:t.title})]}),L.jsxs(`section`,{className:`mb-12 border-b border-slate-200 pb-8 dark:border-white/10 lg:ml-[245px]`,children:[L.jsx(`p`,{className:`mb-3 text-xs font-extrabold uppercase tracking-[0.16em] text-blue-500`,children:t.category}),L.jsx(`h1`,{className:`mb-4 text-5xl font-bold leading-[1.02] tracking-tight text-slate-950 dark:text-white md:text-[58px]`,children:t.title}),L.jsx(`p`,{className:`mb-6 max-w-2xl text-lg leading-8 text-slate-500 dark:text-slate-400`,children:t.description}),L.jsxs(`div`,{className:`flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300`,children:[L.jsx(`span`,{className:`grid size-9 place-items-center rounded-full bg-blue-50 text-[11px] font-extrabold text-blue-600 dark:bg-blue-500/15`,children:`DK`}),L.jsxs(`span`,{className:`flex flex-col`,children:[L.jsx(`strong`,{children:t.author}),t.updated&&L.jsx(`small`,{className:`text-slate-400`,children:t.updated})]})]})]}),L.jsxs(`div`,{className:`grid items-start gap-8 lg:grid-cols-[215px_minmax(0,820px)]`,children:[L.jsx(`aside`,{className:`sticky top-24 hidden max-h-[calc(100vh-7rem)] self-start overflow-y-auto pr-2 lg:block`,"aria-label":`On this page`,children:L.jsxs(`div`,{className:`flex flex-col border-l border-slate-200 pl-4 dark:border-white/10`,children:[L.jsx(`h2`,{className:`mb-3 text-xs font-extrabold uppercase tracking-widest text-slate-500`,children:`Contents`}),t.contents.map(([e,t],n)=>L.jsx(`a`,{className:`py-1 pl-2 text-[13px] no-underline hover:text-blue-500 dark:text-slate-400 ${n===0?`-ml-[17px] border-l-2 border-blue-500 font-bold text-blue-500`:`text-slate-500`}`,href:t,children:e},t))]})}),L.jsx(`article`,{className:`min-w-0`,children:L.jsx(TC,{content:t.content})})]})]})}):L.jsx(xn,{to:`/posts`,replace:!0})}var tw=[{label:`Home`,href:`/`},{label:`Posts`,href:`/posts`},{label:`About`,href:`/about`},{label:`Contact me`,href:`/contact`}];function nw({theme:e,onToggleTheme:t}){let[n,r]=v.useState(!1);return L.jsx(`header`,{className:`sticky top-0 z-50 border-b border-slate-300/90 bg-slate-50/95 shadow-sm shadow-slate-900/5 backdrop-blur-xl dark:border-white/10 dark:bg-[#090e1a]/90 dark:shadow-none`,children:L.jsxs(`div`,{className:`relative mx-auto flex min-h-20 max-w-[1180px] items-center justify-between gap-4 px-5`,children:[L.jsxs(Sr,{className:`shrink-0 text-xl font-extrabold tracking-tight text-slate-950 no-underline dark:text-white`,to:`/`,"aria-label":`Tushar - Go to home`,children:[`Tushar`,L.jsx(`span`,{className:`text-blue-500`,children:`.`})]}),L.jsxs(`div`,{className:`ml-auto flex min-w-0 items-center gap-2`,children:[L.jsx(`nav`,{className:`hidden items-center gap-1 overflow-x-auto rounded-full border border-slate-200/80 bg-slate-100/80 p-1.5 md:flex dark:border-white/10 dark:bg-white/[0.06]`,"aria-label":`Primary navigation`,children:tw.map(e=>L.jsx(Sr,{onClick:()=>r(!1),className:({isActive:e})=>`whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold no-underline transition-colors sm:px-4 ${e?`bg-white text-slate-950 shadow-sm dark:bg-blue-500 dark:text-white`:`text-slate-500 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white`}`,to:e.href,children:e.label},e.label))}),L.jsx(`button`,{type:`button`,className:`grid size-10 shrink-0 place-items-center rounded-full border border-slate-200 bg-white text-lg text-slate-700 shadow-sm transition hover:border-blue-400 hover:text-blue-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200`,onClick:t,"aria-label":`Switch to ${e===`dark`?`light`:`dark`} mode`,title:`Switch to ${e===`dark`?`light`:`dark`} mode`,children:e===`dark`?`☀`:`☾`}),L.jsx(`button`,{type:`button`,className:`grid size-10 shrink-0 place-items-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:border-blue-400 hover:text-blue-600 md:hidden dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200`,onClick:()=>r(e=>!e),"aria-label":n?`Close navigation menu`:`Open navigation menu`,"aria-expanded":n,children:L.jsx(`svg`,{viewBox:`0 0 24 24`,className:`size-5`,fill:`none`,stroke:`currentColor`,strokeWidth:`2`,strokeLinecap:`round`,"aria-hidden":`true`,children:n?L.jsxs(L.Fragment,{children:[L.jsx(`path`,{d:`M6 6l12 12`}),L.jsx(`path`,{d:`M18 6L6 18`})]}):L.jsxs(L.Fragment,{children:[L.jsx(`path`,{d:`M4 7h16`}),L.jsx(`path`,{d:`M4 12h16`}),L.jsx(`path`,{d:`M4 17h16`})]})})})]}),n&&L.jsx(`nav`,{className:`absolute left-5 right-5 top-[calc(100%-0.25rem)] grid gap-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl md:hidden dark:border-white/10 dark:bg-[#111827]`,"aria-label":`Mobile navigation`,children:tw.map(e=>L.jsx(Sr,{onClick:()=>r(!1),className:({isActive:e})=>`rounded-xl px-4 py-3 text-sm font-semibold no-underline transition-colors ${e?`bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-300`:`text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white`}`,to:e.href,children:e.label},e.label))})]})})}var rw=[`and sharing.`,`and improving.`,`and growing.`];function iw(){let e=EC.slice(0,6),[t,n]=v.useState(0),[r,i]=v.useState(``),[a,o]=v.useState(!1);return v.useEffect(()=>{let e=rw[t],s=window.setTimeout(()=>{!a&&r===e?window.setTimeout(()=>o(!0),1200):a&&r===``?(o(!1),n(e=>(e+1)%rw.length)):i(a?e.slice(0,r.length-1):e.slice(0,r.length+1))},a?55:85);return()=>window.clearTimeout(s)},[t,a,r]),L.jsxs(`main`,{className:`min-h-[calc(100vh-80px)] bg-slate-50 text-slate-700 dark:bg-[#090e1a] dark:text-slate-300`,children:[L.jsxs(`section`,{className:`mx-auto grid max-w-[1180px] items-center gap-10 px-5 py-16 md:min-h-[620px] md:grid-cols-[1fr_0.78fr] md:py-24`,children:[L.jsxs(`div`,{children:[L.jsx(`p`,{className:`mb-5 text-xs font-extrabold uppercase tracking-[0.2em] text-blue-500`,children:`Welcome to my portfolio`}),L.jsxs(`h1`,{className:`max-w-3xl text-5xl font-bold leading-[1.05] tracking-tight text-slate-950 dark:text-white md:text-7xl`,children:[`Learning, building,`,L.jsxs(`span`,{className:`block min-h-[1.05em] text-blue-500`,"aria-label":rw[t],children:[r&&r.startsWith(`Learning, building,`)?r.slice(19).trimStart():r,L.jsx(`span`,{className:`ml-1 inline-block h-[0.82em] w-[3px] animate-pulse align-[-0.05em] bg-blue-500`,"aria-hidden":`true`})]})]}),L.jsx(`p`,{className:`mt-7 max-w-xl text-lg leading-8 text-slate-600 dark:text-slate-400`,children:`I'm Tushar Keshari, an Electronics Engineering graduate exploring software, algorithms, and practical technology.`}),L.jsxs(`div`,{className:`mt-9 flex flex-wrap gap-3`,children:[L.jsx(xr,{className:`rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white no-underline shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-500`,to:`/posts`,children:`Read my posts`}),L.jsx(xr,{className:`rounded-full border border-slate-300 px-6 py-3 text-sm font-bold text-slate-700 no-underline transition hover:border-blue-400 hover:text-blue-600 dark:border-white/15 dark:text-slate-200`,to:`/about`,children:`About me`})]})]}),L.jsxs(`div`,{className:`relative mx-auto w-full max-w-[460px]`,children:[L.jsx(`div`,{className:`absolute -left-5 top-10 h-28 w-28 rounded-full bg-blue-500/15 blur-2xl`}),L.jsx(`div`,{className:`relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-3 shadow-2xl shadow-slate-900/10 dark:border-white/10 dark:bg-white/[0.04]`,children:L.jsx(`img`,{className:`aspect-[4/5] w-full rounded-[1.45rem] object-cover object-center`,src:`/images/tushar-profile.jpg`,alt:`Tushar Keshari`})})]})]}),L.jsx(`section`,{className:`border-t border-slate-200 bg-white/70 px-5 py-10 dark:border-white/10 dark:bg-white/[0.02]`,children:L.jsxs(`div`,{className:`mx-auto max-w-[1180px]`,children:[L.jsxs(`div`,{className:`mb-5 flex items-end justify-between gap-4`,children:[L.jsxs(`div`,{children:[L.jsx(`p`,{className:`text-xs font-extrabold uppercase tracking-[0.18em] text-blue-500`,children:`Latest blogs`}),L.jsx(`h2`,{className:`mt-1 text-2xl font-bold tracking-tight text-slate-950 dark:text-white`,children:`Recently published`})]}),L.jsx(xr,{className:`shrink-0 text-sm font-bold text-blue-600 no-underline hover:text-blue-500`,to:`/posts`,children:`View all →`})]}),L.jsx(`div`,{className:`grid gap-2 sm:grid-cols-2 lg:grid-cols-3`,children:e.map(e=>{var t;return L.jsxs(xr,{className:`group flex min-h-24 items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-700 no-underline shadow-sm transition hover:border-blue-300 hover:bg-blue-50/40 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-blue-500/40 dark:hover:bg-blue-500/[0.07]`,to:`/posts/${e.slug}`,children:[L.jsxs(`div`,{className:`min-w-0`,children:[L.jsx(`span`,{className:`block truncate text-xs font-bold uppercase tracking-wider text-blue-500`,children:e.category}),L.jsx(`h3`,{className:`mt-1 line-clamp-2 text-[15px] font-bold leading-5 text-slate-950 dark:text-white`,children:e.title}),e.published&&L.jsx(`time`,{className:`mt-1 block text-xs text-slate-400`,dateTime:e.published,children:(t=e.published)?new Intl.DateTimeFormat(`en-US`,{month:`short`,day:`numeric`,year:`numeric`}).format(new Date(`${t}T00:00:00`)):``})]}),L.jsx(`span`,{className:`text-lg text-slate-400 transition group-hover:translate-x-1 group-hover:text-blue-500`,children:`→`})]},e.slug)})})]})})]})}function aw(){return L.jsxs(`section`,{id:`about`,className:`border-b border-slate-200 bg-white py-16 dark:border-white/10 dark:bg-[#090e1a] md:py-24`,children:[L.jsxs(`div`,{className:`mx-auto grid max-w-295 items-center gap-12 px-5 lg:grid-cols-[1fr_0.82fr]`,children:[L.jsxs(`div`,{children:[L.jsx(`p`,{className:`mb-4 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-500`,children:`About me`}),L.jsx(`h1`,{className:`max-w-xl text-4xl font-bold leading-tight tracking-tight text-slate-950 dark:text-white md:text-6xl`,children:`Hi, I'm Tushar.`}),L.jsx(`p`,{className:`mt-6 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300`,children:`I'm a Software Development Engineer-1 with 1.5+ years of experience building backend systems at Mastercard. I'm an Electronics and Communication Engineering graduate from Sardar Vallabhbhai National Institute of Technology, Surat, and I enjoy solving problems where engineering fundamentals meet practical software innovation.`}),L.jsxs(`div`,{className:`mt-8 flex flex-wrap gap-3`,children:[L.jsx(`a`,{className:`grid size-11 place-items-center rounded-full border border-slate-200 bg-white text-slate-700 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-[#0A66C2] hover:text-[#0A66C2] dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200`,href:`https://www.linkedin.com/in/tushar-keshari-6abb73222/`,target:`_blank`,rel:`noreferrer`,"aria-label":`LinkedIn profile`,title:`LinkedIn`,children:L.jsx(`svg`,{viewBox:`0 0 24 24`,className:`size-5`,fill:`currentColor`,"aria-hidden":`true`,children:L.jsx(`path`,{d:`M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z`})})}),L.jsx(`a`,{className:`grid size-11 place-items-center rounded-full border border-slate-200 bg-white text-slate-700 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-black hover:text-black dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200`,href:`https://github.com/Tushar-Keshari`,target:`_blank`,rel:`noreferrer`,"aria-label":`GitHub profile`,title:`GitHub`,children:L.jsx(`svg`,{viewBox:`0 0 24 24`,className:`size-5`,fill:`currentColor`,"aria-hidden":`true`,children:L.jsx(`path`,{d:`M12 .7A11.3 11.3 0 0 0 8.43 22.72c.57.1.78-.24.78-.54v-2.1c-3.17.69-3.84-1.35-3.84-1.35-.52-1.31-1.27-1.66-1.27-1.66-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.52-2.53-.29-5.19-1.27-5.19-5.64 0-1.25.44-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.14 1.17A10.9 10.9 0 0 1 12 6.04c.97 0 1.93.13 2.84.38 2.18-1.48 3.14-1.17 3.14-1.17.62 1.58.23 2.74.11 3.03.74.8 1.18 1.82 1.18 3.07 0 4.39-2.67 5.34-5.21 5.63.41.35.77 1.04.77 2.1v3.1c0 .3.21.65.79.54A11.3 11.3 0 0 0 12 .7z`})})}),L.jsx(`a`,{className:`grid size-11 place-items-center rounded-full border border-slate-200 bg-white text-slate-700 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-pink-500 hover:text-pink-500 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:text-[#E1306C]`,href:`https://www.instagram.com/lifeinthirdstate?utm_source=qr&gwpx=MWE4N2F5cTY0MWwzOQ%3D%3D`,target:`_blank`,rel:`noreferrer`,"aria-label":`Life in Third State on Instagram`,title:`Instagram`,children:L.jsxs(`svg`,{viewBox:`0 0 24 24`,className:`size-5`,fill:`none`,stroke:`currentColor`,strokeWidth:`2`,"aria-hidden":`true`,children:[L.jsx(`rect`,{x:`3`,y:`3`,width:`18`,height:`18`,rx:`5`}),L.jsx(`circle`,{cx:`12`,cy:`12`,r:`4`}),L.jsx(`circle`,{cx:`17.5`,cy:`6.5`,r:`1`,fill:`currentColor`,stroke:`none`})]})})]}),L.jsxs(`dl`,{className:`mt-10 grid grid-cols-2 gap-4 border-t border-slate-200 pt-6 dark:border-white/10 sm:grid-cols-3`,children:[L.jsxs(`div`,{children:[L.jsx(`dt`,{className:`text-xs font-bold uppercase tracking-wider text-slate-400`,children:`Education`}),L.jsx(`dd`,{className:`mt-1 text-sm font-semibold text-slate-800 dark:text-slate-100`,children:`ECE, Minor in CS`})]}),L.jsxs(`div`,{children:[L.jsx(`dt`,{className:`text-xs font-bold uppercase tracking-wider text-slate-400`,children:`Institute`}),L.jsx(`dd`,{className:`mt-1 text-sm font-semibold text-slate-800 dark:text-slate-100`,children:`SVNIT Surat`})]}),L.jsxs(`div`,{className:`col-span-2 sm:col-span-1`,children:[L.jsx(`dt`,{className:`text-xs font-bold uppercase tracking-wider text-slate-400`,children:`Convocation`}),L.jsx(`dd`,{className:`mt-1 text-sm font-semibold text-slate-800 dark:text-slate-100`,children:`21st Convocation`})]})]}),L.jsxs(`div`,{className:`mt-8`,children:[L.jsx(`p`,{className:`mb-3 text-xs font-extrabold uppercase tracking-[0.16em] text-slate-400`,children:`Technology stack`}),L.jsx(`div`,{className:`flex flex-wrap gap-2`,children:[`Java`,`Spring Boot`,`Microservices`,`REST APIs`,`Docker`,`Oracle`,`PostgreSQL`,`React Native`,`LLM`,`RAG`,`Vector Databases`].map(e=>L.jsx(`span`,{className:`rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-600 dark:border-white/10 dark:bg-white/4 dark:text-slate-300`,children:e},e))})]})]}),L.jsxs(`div`,{className:`relative mx-auto w-full max-w-130 pb-10 pl-5 sm:pl-10`,children:[L.jsx(`div`,{className:`absolute inset-y-8 left-0 w-20 rounded-3xl bg-blue-500/10 sm:w-28`}),L.jsx(`div`,{className:`relative overflow-hidden rounded-4xl border border-white/70 bg-slate-100 shadow-2xl shadow-slate-900/15 dark:border-white/10 dark:bg-white/5`,children:L.jsx(`img`,{className:`aspect-4/5 w-full object-cover object-center`,src:`/images/tushar-profile.jpg`,alt:`Tushar standing outside the Department of Electronics Engineering`})}),L.jsx(`img`,{className:`absolute bottom-0 -right-2 aspect-16/10 w-[58%] rounded-2xl border-4 border-white object-cover shadow-xl dark:border-[#090e1a] sm:right-[-18px]`,src:`/images/graduation.jpg`,alt:`Tushar at the 21st convocation ceremony`})]})]}),L.jsxs(`div`,{className:`mx-auto mt-16 max-w-295 px-5`,children:[L.jsx(`div`,{className:`mb-8 flex items-end justify-between gap-4 border-b border-slate-200 pb-5 dark:border-white/10`,children:L.jsxs(`div`,{children:[L.jsx(`p`,{className:`mb-2 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-500`,children:`My journey`}),L.jsx(`h2`,{className:`text-3xl font-bold tracking-tight text-slate-950 dark:text-white`,children:`A timeline of growth`})]})}),L.jsxs(`ol`,{className:`relative grid gap-0 md:grid-cols-3`,children:[L.jsxs(`li`,{className:`relative border-l border-slate-200 pb-10 pl-7 md:border-l-0 md:border-t md:pb-0 md:pl-0 md:pr-8 md:pt-7 dark:border-white/10`,children:[L.jsx(`span`,{className:`absolute -left-1.75 top-0 size-3.5 rounded-full border-[3px] border-white bg-blue-500 shadow-sm md:left-0 md:top-[-7px] dark:border-[#090e1a]`}),L.jsx(`p`,{className:`text-xs font-extrabold uppercase tracking-[0.16em] text-blue-500`,children:`Present`}),L.jsx(`h3`,{className:`mt-3 text-lg font-bold text-slate-950 dark:text-white`,children:`Software Development Engineer - 1`}),L.jsx(`p`,{className:`mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400`,children:`Building backend systems at Mastercard with Java, Spring Boot, microservices, Docker, Oracle, REST APIs, and scalable system design.`})]}),L.jsxs(`li`,{className:`relative border-l border-slate-200 pb-10 pl-7 md:border-l-0 md:border-t md:pb-0 md:pl-0 md:pr-8 md:pt-7 dark:border-white/10`,children:[L.jsx(`span`,{className:`absolute -left-1.75 top-0 size-3.5 rounded-full border-[3px] border-white bg-slate-400 shadow-sm md:left-0 md:top-[-7px] dark:border-[#090e1a]`}),L.jsx(`p`,{className:`text-xs font-extrabold uppercase tracking-[0.16em] text-slate-400`,children:`2025`}),L.jsx(`h3`,{className:`mt-3 text-lg font-bold text-slate-950 dark:text-white`,children:`Web Development Intern`}),L.jsx(`p`,{className:`mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400`,children:`Completed Web Development Internship at Atlas Software Technologies with proficiency in HTML, CSS, JavaScript, and React.`})]}),L.jsxs(`li`,{className:`relative border-l border-slate-200 pl-7 md:border-l-0 md:border-t md:pl-0 md:pr-8 md:pt-7 dark:border-white/10`,children:[L.jsx(`span`,{className:`absolute -left-1.75 top-0 size-3.5 rounded-full border-[3px] border-white bg-slate-400 shadow-sm md:left-0 md:top-[-7px] dark:border-[#090e1a]`}),L.jsx(`p`,{className:`text-xs font-extrabold uppercase tracking-[0.16em] text-slate-400`,children:`Education`}),L.jsx(`h3`,{className:`mt-3 text-lg font-bold text-slate-950 dark:text-white`,children:`SVNIT Surat`}),L.jsx(`p`,{className:`mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400`,children:`B.Tech. in Electronics and Communication Engineering with a Minor in Computer Science, CGPA 8.45/10, and strong foundations in DSA, databases, operating systems, and computer networks.`})]})]})]}),L.jsx(`div`,{id:`contact`,className:`mx-auto mt-12 max-w-295 scroll-mt-28 px-5`,children:L.jsxs(`a`,{className:`flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-6 py-5 text-slate-900 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md dark:border-white/10 dark:bg-[#111827] dark:text-white dark:hover:border-blue-500/50`,href:`https://www.linkedin.com/in/tushar-keshari-6abb73222/`,target:`_blank`,rel:`noreferrer`,children:[L.jsxs(`span`,{children:[L.jsx(`small`,{className:`block text-xs font-bold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400`,children:`Let's connect`}),L.jsx(`strong`,{className:`mt-1.5 block text-lg text-slate-950 dark:text-white`,children:`Find me on LinkedIn`})]}),L.jsx(`span`,{className:`text-2xl text-blue-500`,"aria-hidden":`true`,children:`↗`})]})})]})}function ow(){return L.jsx(`main`,{className:`min-h-[calc(100vh-80px)]`,children:L.jsx(aw,{})})}function sw(){return L.jsx(`main`,{className:`min-h-[calc(100vh-80px)] bg-slate-50 px-5 py-16 dark:bg-[#090e1a] md:py-24`,children:L.jsxs(`div`,{className:`mx-auto max-w-[1180px]`,children:[L.jsx(`p`,{className:`mb-3 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-500`,children:`Blog`}),L.jsx(`h1`,{className:`text-4xl font-bold tracking-tight text-slate-950 dark:text-white md:text-6xl`,children:`Latest posts`}),L.jsx(`p`,{className:`mt-4 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-400`,children:`Practical notes on algorithms, data structures, and programming concepts.`}),L.jsx(`div`,{className:`mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3`,children:EC.map(e=>L.jsxs(xr,{className:`group rounded-2xl border border-slate-200 bg-white p-4 text-slate-700 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300`,to:`/posts/${e.slug}`,children:[L.jsx(`span`,{className:`text-[11px] font-extrabold uppercase tracking-widest text-blue-500`,children:e.category}),L.jsx(`h2`,{className:`mt-2 text-lg font-bold text-slate-950 dark:text-white`,children:e.title}),e.description&&L.jsx(`p`,{className:`mt-2 line-clamp-2 text-sm leading-6 text-slate-500 dark:text-slate-400`,children:e.description}),e.published&&L.jsx(`time`,{className:`mt-2 block text-xs text-slate-400`,dateTime:e.published,children:new Intl.DateTimeFormat(`en-US`,{month:`short`,day:`numeric`,year:`numeric`}).format(new Date(`${e.published}T00:00:00`))}),L.jsxs(`span`,{className:`mt-3 flex items-center justify-between text-sm font-bold text-slate-700 dark:text-slate-200`,children:[`Read article`,L.jsx(`span`,{className:`text-xl text-blue-500 transition group-hover:translate-x-1`,children:`→`})]})]},e.slug))})]})})}function cw(){let[e,t]=v.useState(!1);return L.jsx(`main`,{className:`min-h-[calc(100vh-80px)] bg-slate-50 px-5 py-16 dark:bg-[#090e1a] md:py-24`,children:L.jsxs(`section`,{className:`mx-auto max-w-[780px]`,children:[L.jsxs(`div`,{className:`mb-9`,children:[L.jsx(`p`,{className:`mb-3 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-500`,children:`Contact me`}),L.jsx(`h1`,{className:`text-4xl font-bold tracking-tight text-slate-950 dark:text-white md:text-6xl`,children:`Let's start a conversation.`}),L.jsx(`p`,{className:`mt-5 max-w-xl text-lg leading-8 text-slate-600 dark:text-slate-400`,children:`Share a few details about your project, opportunity, or question, or book a meeting directly.`}),L.jsxs(`a`,{className:`mt-6 inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white no-underline shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-500`,href:`https://topmate.io/keshari10`,target:`_blank`,rel:`noreferrer`,children:[`Book or schedule a meet`,L.jsx(`span`,{"aria-hidden":`true`,children:`↗`})]})]}),L.jsx(`div`,{className:`rounded-4xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 dark:border-white/10 dark:bg-white/[0.04] sm:p-8 md:p-10`,children:e?L.jsxs(`div`,{className:`rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-6 text-emerald-800 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300`,role:`status`,children:[L.jsx(`h2`,{className:`text-xl font-bold`,children:`Thank you for reaching out.`}),L.jsx(`p`,{className:`mt-2 text-sm leading-6`,children:`Your message has been received. I'll get back to you soon.`}),L.jsx(`button`,{type:`button`,className:`mt-5 rounded-full border border-emerald-300 px-4 py-2 text-sm font-bold transition hover:bg-emerald-100 dark:border-emerald-500/30 dark:hover:bg-emerald-500/10`,onClick:()=>t(!1),children:`Send another message`})]}):L.jsxs(`form`,{className:`grid gap-5`,onSubmit:function(e){e.preventDefault(),e.currentTarget.reset(),t(!0)},children:[L.jsxs(`div`,{className:`grid gap-5 sm:grid-cols-2`,children:[L.jsxs(`label`,{className:`grid gap-2 text-sm font-bold text-slate-700 dark:text-slate-200`,children:[`Full name`,L.jsx(`input`,{className:`h-12 rounded-xl border border-slate-300 bg-white px-4 font-normal text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-[#090e1a] dark:text-white`,type:`text`,name:`name`,placeholder:`Enter your name`,autoComplete:`name`,required:!0})]}),L.jsxs(`label`,{className:`grid gap-2 text-sm font-bold text-slate-700 dark:text-slate-200`,children:[`Email address`,L.jsx(`input`,{className:`h-12 rounded-xl border border-slate-300 bg-white px-4 font-normal text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-[#090e1a] dark:text-white`,type:`email`,name:`email`,placeholder:`you@example.com`,autoComplete:`email`,required:!0})]})]}),L.jsxs(`label`,{className:`grid gap-2 text-sm font-bold text-slate-700 dark:text-slate-200`,children:[`Phone number `,L.jsx(`span`,{className:`text-slate-400`,children:`(optional)`}),L.jsx(`input`,{className:`h-12 rounded-xl border border-slate-300 bg-white px-4 font-normal text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-[#090e1a] dark:text-white`,type:`tel`,name:`phone`,placeholder:`+91 98765 43210`,autoComplete:`tel`})]}),L.jsxs(`label`,{className:`grid gap-2 text-sm font-bold text-slate-700 dark:text-slate-200`,children:[`Subject`,L.jsx(`input`,{className:`h-12 rounded-xl border border-slate-300 bg-white px-4 font-normal text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-[#090e1a] dark:text-white`,type:`text`,name:`subject`,placeholder:`What is this about?`,required:!0})]}),L.jsxs(`label`,{className:`grid gap-2 text-sm font-bold text-slate-700 dark:text-slate-200`,children:[`Message`,L.jsx(`textarea`,{className:`min-h-36 resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 font-normal leading-6 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-white/10 dark:bg-[#090e1a] dark:text-white`,name:`message`,placeholder:`Write your message here...`,required:!0})]}),L.jsx(`button`,{type:`submit`,className:`mt-1 h-12 rounded-full bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-500`,children:`Send message`})]})})]})})}function lw(){let e=new Date().getFullYear();return L.jsx(`footer`,{className:`border-t border-slate-200 bg-white text-slate-600
+     dark:border-white/10 dark:bg-[#090e1a] dark:text-slate-400`,children:L.jsxs(`div`,{className:`mx-auto flex max-w-295 flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row`,children:[L.jsxs(`p`,{children:[`Copyright `,e,` Tushar Keshari. All rights reserved.`]}),L.jsxs(`div`,{className:`flex items-center gap-5`,children:[L.jsx(`a`,{className:`grid size-9 place-items-center rounded-full border border-slate-200 text-slate-600 no-underline transition hover:border-[#0A66C2] hover:text-[#0A66C2] dark:border-white/10 dark:text-slate-300`,href:`https://www.linkedin.com/in/tushar-keshari-6abb73222/`,target:`_blank`,rel:`noreferrer`,"aria-label":`LinkedIn profile`,title:`LinkedIn`,children:L.jsx(`svg`,{viewBox:`0 0 24 24`,className:`size-4`,fill:`currentColor`,"aria-hidden":`true`,children:L.jsx(`path`,{d:`M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z`})})}),L.jsx(`a`,{className:`grid size-9 place-items-center rounded-full border border-slate-200 text-slate-600 no-underline transition hover:border-pink-500 hover:text-pink-500 dark:border-white/10 dark:text-slate-300 dark:hover:text-[#E1306C]`,href:`https://www.instagram.com/lifeinthirdstate?utm_source=qr&gwpx=MWE4N2F5cTY0MWwzOQ%3D%3D`,target:`_blank`,rel:`noreferrer`,"aria-label":`Life in Third State on Instagram`,title:`Instagram`,children:L.jsxs(`svg`,{viewBox:`0 0 24 24`,className:`size-4`,fill:`none`,stroke:`currentColor`,strokeWidth:`2`,"aria-hidden":`true`,children:[L.jsx(`rect`,{x:`3`,y:`3`,width:`18`,height:`18`,rx:`5`}),L.jsx(`circle`,{cx:`12`,cy:`12`,r:`4`}),L.jsx(`circle`,{cx:`17.5`,cy:`6.5`,r:`1`,fill:`currentColor`,stroke:`none`})]})})]})]})})}ri.createRoot(document.getElementById(`root`)).render(L.jsx(v.StrictMode,{children:L.jsx(function({basename:e,children:t,useTransitions:n,window:r}){let i=v.useRef();i.current??=w({window:r,v5Compat:!0});let a=i.current,[o,s]=v.useState({action:a.action,location:a.location}),c=v.useCallback(e=>{n===!1?s(e):v.startTransition(()=>s(e))},[n]);return v.useLayoutEffect(()=>a.listen(c),[a,c]),v.createElement(Cn,{basename:e,children:t,location:o.location,navigationType:o.action,navigator:a,useTransitions:n})},{children:L.jsx(function(){let{pathname:e}=an(),[t,n]=v.useState(()=>localStorage.getItem(`theme`)||`dark`);return v.useEffect(()=>{window.scrollTo(0,0)},[e]),v.useEffect(()=>{document.documentElement.classList.toggle(`dark`,t===`dark`),localStorage.setItem(`theme`,t)},[t]),L.jsxs(`div`,{className:`min-h-screen`,children:[L.jsx(nw,{theme:t,onToggleTheme:()=>n(e=>e===`dark`?`light`:`dark`)}),L.jsxs(wn,{children:[L.jsx(Sn,{path:`/`,element:L.jsx(iw,{})}),L.jsx(Sn,{path:`/about`,element:L.jsx(ow,{})}),L.jsx(Sn,{path:`/posts`,element:L.jsx(sw,{})}),L.jsx(Sn,{path:`/posts/:slug`,element:L.jsx(ew,{})}),L.jsx(Sn,{path:`/contact`,element:L.jsx(cw,{})}),L.jsx(Sn,{path:`*`,element:L.jsx(xn,{to:`/`,replace:!0})})]}),L.jsx(lw,{})]})},{})})}));

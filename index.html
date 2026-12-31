@@ -5,8 +5,14 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>devknowledge</title>
-    <script type="module" crossorigin src="/assets/index-C3z0DzjW.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-D4P6yIq8.css">
+    <script>
+      (() => {
+        const theme = localStorage.getItem("theme") || "dark";
+        document.documentElement.classList.toggle("dark", theme === "dark");
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DR5CNwHl.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Cl468oIE.css">
   </head>
   <body>
     <div id="root"></div>
