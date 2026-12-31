@@ -22,21 +22,42 @@ function About() {
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              className="rounded-full px-5 py-3 text-sm font-bold text-white no-underline shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-500"
+              className="grid size-11 place-items-center rounded-full border border-slate-200 bg-white text-slate-700 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-[#0A66C2] hover:text-[#0A66C2] dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200"
               href="https://www.linkedin.com/in/tushar-keshari-6abb73222/"
               target="_blank"
               rel="noreferrer"
+              aria-label="LinkedIn profile"
+              title="LinkedIn"
             >
-              View my LinkedIn
+              <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden="true">
+                <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z" />
+              </svg>
             </a>
             <a
-              className="rounded-full px-5 py-3 text-sm font-bold text-white no-underline shadow-lg shadow-blue-600/20 
-              transition hover:-translate-y-0.5 "
+              className="grid size-11 place-items-center rounded-full border border-slate-200 bg-white text-slate-700 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-black hover:text-black dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200"
               href="https://github.com/Tushar-Keshari"
               target="_blank"
               rel="noreferrer"
+              aria-label="GitHub profile"
+              title="GitHub"
             >
-              View my GitHub
+              <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden="true">
+                <path d="M12 .7A11.3 11.3 0 0 0 8.43 22.72c.57.1.78-.24.78-.54v-2.1c-3.17.69-3.84-1.35-3.84-1.35-.52-1.31-1.27-1.66-1.27-1.66-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.52-2.53-.29-5.19-1.27-5.19-5.64 0-1.25.44-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.14 1.17A10.9 10.9 0 0 1 12 6.04c.97 0 1.93.13 2.84.38 2.18-1.48 3.14-1.17 3.14-1.17.62 1.58.23 2.74.11 3.03.74.8 1.18 1.82 1.18 3.07 0 4.39-2.67 5.34-5.21 5.63.41.35.77 1.04.77 2.1v3.1c0 .3.21.65.79.54A11.3 11.3 0 0 0 12 .7z" />
+              </svg>
+            </a>
+            <a
+              className="grid size-11 place-items-center rounded-full border border-slate-200 bg-white text-slate-700 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-pink-500 hover:text-pink-500 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:text-[#E1306C]"
+              href="https://www.instagram.com/lifeinthirdstate?utm_source=qr&gwpx=MWE4N2F5cTY0MWwzOQ%3D%3D"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Life in Third State on Instagram"
+              title="Instagram"
+            >
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
             </a>
           </div>
 

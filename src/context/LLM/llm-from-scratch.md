@@ -3,7 +3,8 @@ slug: llm-architecture-from-scratch
 title: LLM Architecture From Scratch
 category: Artificial Intelligence · LLM Engineering
 description: Learn transformer-based LLM architecture from scratch through annotated diagrams, tokenization, attention, training, and sampling notes.
-updated: Updated Dec 30, 2026 · 25 min read
+updated: Updated Sep 30, 2026 · 25 min read
+published: 2026-09-30
 author: Tushar Keshari
 order: 3
 ---
@@ -15,26 +16,6 @@ order: 3
 **Code repository:** [Tushar-Keshari/LLM-architecture](https://github.com/Tushar-Keshari/LLM-architecture)
 
 **Repository verification status:** GitHub contents could not be accessed in this environment. All included code is illustrative and **must not** be presented as copied from or tested against that repository. Replace or augment these snippets after inspecting the repository files.
-
-## Contents
-
-- [01. Introduction, pretraining and fine-tuning](#01.-introduction-pretraining-and-fine-tuning) (notes pages 1-4)
-- [02. Transformer families and historical context](#02.-transformer-families-and-historical-context) (notes pages 5-12)
-- [03. Tokenization and byte-pair encoding](#03.-tokenization-and-byte-pair-encoding) (notes pages 13-16)
-- [04. Sliding-window input-target pairs](#04.-sliding-window-input-target-pairs) (notes pages 16-17)
-- [05. Token embeddings and positional information](#05.-token-embeddings-and-positional-information) (notes pages 18-22)
-- [06. Attention: scores, Q/K/V and scaling](#06.-attention-scores-q/k/v-and-scaling) (notes pages 23-29)
-- [07. Causal attention, dropout and multi-head attention](#07.-causal-attention-dropout-and-multi-head-attention) (notes pages 30-35)
-- [08. GPT decoder block: normalization, GELU and residuals](#08.-gpt-decoder-block-normalization-gelu-and-residuals) (notes pages 36-45)
-- [09. Autoregressive generation](#09.-autoregressive-generation) (notes pages 46-48)
-- [10. Cross-entropy, perplexity and training](#10.-cross-entropy-perplexity-and-training) (notes pages 48-53)
-- [11. Sampling: temperature, top-k and checkpoints](#11.-sampling-temperature-top-k-and-checkpoints) (notes pages 54-55)
-- [12. Classification fine-tuning resources](#12.-classification-fine-tuning-resources)
-- [13. Model training, evaluation and deployment](#13.-model-training-evaluation-and-deployment)
-- [14. Retrieval, alignment and production LLM systems](#14.-retrieval-alignment-and-production-llm-systems)
-- [15. Suggested learning project sequence](#15.-suggested-learning-project-sequence)
-
----
 
 ## How to read this guide
 

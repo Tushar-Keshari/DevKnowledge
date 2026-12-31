@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
@@ -10,6 +10,123 @@ import "highlight.js/styles/github-dark.css";
 const rendererPlugins = [remarkGfm, remarkMath];
 const rehypePlugins = [rehypeHighlight, rehypeKatex];
 const implementationMarker = "<!-- implementation-tabs -->";
+
+const animationLessons = {
+  cap: {
+    title: "CAP trade-off during a partition",
+    steps: [
+      ["Partition", "A network link separates the replicas", "blue"],
+      ["Consistency", "Reject writes or route reads to the majority", "amber"],
+      ["Availability", "Serve limited results from the reachable side", "violet"],
+      ["Recovery", "Reconcile and restore a single correct state", "emerald"],
+    ],
+  },
+  raft: {
+    title: "Raft consensus round",
+    steps: [
+      ["Follower", "A replica waits for a valid leader heartbeat", "blue"],
+      ["Candidate", "The follower starts an election", "amber"],
+      ["Leader", "A majority grants the node leadership", "violet"],
+      ["Replicate", "Entries reach replicas and are committed", "emerald"],
+    ],
+  },
+  mvcc: {
+    title: "MVCC snapshot isolation",
+    steps: [
+      ["Snapshot", "Reader sees committed versions only", "blue"],
+      ["Update", "Writer creates a new row version", "amber"],
+      ["Isolation", "Old transactions keep reading the old version", "violet"],
+      ["Cleanup", "Vacuum removes versions no reader needs", "emerald"],
+    ],
+  },
+  saga: {
+    title: "Saga with compensating action",
+    steps: [
+      ["Reserve", "Inventory reservation succeeds", "blue"],
+      ["Payment", "Payment service rejects the charge", "rose"],
+      ["Detect", "The orchestrator records the failure", "amber"],
+      ["Compensate", "The inventory reservation is reversed", "emerald"],
+    ],
+  },
+  cqrs: {
+    title: "CQRS command and query flow",
+    steps: [
+      ["Command", "A client submits an intent", "blue"],
+      ["Write model", "The domain validates and stores changes", "amber"],
+      ["Event", "A projection update is published", "violet"],
+      ["Read model", "Queries use the optimized view", "emerald"],
+    ],
+  },
+  "vector-clock": {
+    title: "Vector clock conflict detection",
+    steps: [
+      ["A writes", "A updates data and increments [A]", "blue"],
+      ["B writes", "B updates independently and increments [B]", "amber"],
+      ["Merge", "The replica combines both histories", "violet"],
+      ["Conflict", "Concurrent vectors reveal competing versions", "rose"],
+    ],
+  },
+};
+
+const animationColors = {
+  blue: "border-blue-400 bg-blue-500/15 text-blue-700 dark:text-blue-300",
+  amber: "border-amber-400 bg-amber-500/15 text-amber-700 dark:text-amber-300",
+  violet: "border-violet-400 bg-violet-500/15 text-violet-700 dark:text-violet-300",
+  emerald: "border-emerald-400 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+  rose: "border-rose-400 bg-rose-500/15 text-rose-700 dark:text-rose-300",
+};
+
+function AnimatedConcept({ lessonKey }) {
+  const lesson = animationLessons[lessonKey];
+  const [activeStep, setActiveStep] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || !lesson) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveStep((current) => (current + 1) % lesson.steps.length);
+    }, 1800);
+    return () => window.clearInterval(timer);
+  }, [lesson, paused]);
+
+  if (!lesson) return null;
+
+  return (
+    <div className="my-7 overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 text-slate-100 shadow-xl dark:border-white/10">
+      <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+        <h3 className="text-sm font-bold tracking-wide text-white">{lesson.title}</h3>
+        <button
+          type="button"
+          className="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:border-blue-400 hover:text-white"
+          onClick={() => setPaused((current) => !current)}
+        >
+          {paused ? "Resume" : "Pause"}
+        </button>
+      </div>
+      <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
+        {lesson.steps.map(([label, description, color], index) => (
+          <button
+            key={label}
+            type="button"
+            aria-current={activeStep === index ? "step" : undefined}
+            onClick={() => setActiveStep(index)}
+            className={`min-h-32 rounded-xl border p-4 text-left transition-all duration-500 ${
+              activeStep === index
+                ? `${animationColors[color]} scale-[1.03] shadow-lg`
+                : "border-white/10 bg-white/[0.04] text-slate-400 hover:border-white/25"
+            }`}
+          >
+            <span className="mb-3 block text-xs font-black uppercase tracking-widest opacity-70">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <strong className="block text-base text-inherit">{label}</strong>
+            <span className="mt-2 block text-sm leading-6 text-inherit opacity-80">{description}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function headingText(children) {
   return String(children).replace(/\s+/g, " ").trim();
@@ -53,11 +170,22 @@ function MarkdownElements({ content }) {
         li: ({ children }) => <li className="mb-2 pl-1">{children}</li>,
         img: ({ src, alt }) => (
           <img
-            src={src}
+            src={src?.startsWith("images/")
+              ? `/images/system-design/${src.replace(/^images\//, "")}`
+              : src}
             alt={alt}
             className="my-6 h-auto max-w-full rounded-lg border border-slate-200 bg-white object-contain dark:border-white/10"
             loading="lazy"
           />
+        ),
+        a: ({ href, children }) => (
+          <a
+            href={href?.startsWith("animations/")
+              ? `/animations/system-design/${href.replace(/^animations\//, "")}`
+              : href}
+          >
+            {children}
+          </a>
         ),
         table: ({ children }) => (
           <div className="my-6 overflow-x-auto rounded-lg border border-slate-200 dark:border-white/10">
@@ -158,13 +286,33 @@ function splitImplementations(content) {
 }
 
 function MarkdownRenderer({ content }) {
-  const { before, implementations, after } = splitImplementations(content);
+  const segments = [];
+  let lastIndex = 0;
+  const animationMatches = [...content.matchAll(/<!--\s*animation:([a-z-]+)\s*-->/g)];
+
+  for (const match of animationMatches) {
+    segments.push({ type: "markdown", content: content.slice(lastIndex, match.index) });
+    segments.push({ type: "animation", lessonKey: match[1] });
+    lastIndex = match.index + match[0].length;
+  }
+  segments.push({ type: "markdown", content: content.slice(lastIndex) });
 
   return (
     <div className="max-w-none text-[17px] leading-[1.78] text-slate-600 dark:text-slate-300">
-      {before && <MarkdownElements content={before} />}
-      {implementations.length > 0 && <ImplementationTabs implementations={implementations} />}
-      {after && <MarkdownElements content={after} />}
+      {segments.map((segment, index) => {
+        if (segment.type === "animation") {
+          return <AnimatedConcept key={`animation-${segment.lessonKey}-${index}`} lessonKey={segment.lessonKey} />;
+        }
+
+        const { before, implementations, after } = splitImplementations(segment.content);
+        return (
+          <div key={`markdown-${index}`}>
+            {before && <MarkdownElements content={before} />}
+            {implementations.length > 0 && <ImplementationTabs implementations={implementations} />}
+            {after && <MarkdownElements content={after} />}
+          </div>
+        );
+      })}
     </div>
   );
 }

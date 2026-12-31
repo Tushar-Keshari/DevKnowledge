@@ -66,13 +66,20 @@ export const posts = Object.entries(markdownModules)
       category: metadata.category || "Article",
       description: metadata.description || "",
       updated: metadata.updated || "",
+      published: metadata.published || "",
       author: metadata.author || "Tushar Keshari",
       order: Number(metadata.order || 0),
+      draft: metadata.draft === "true",
       content,
       contents: headingEntries(content),
     };
   })
-  .sort((a, b) => b.order - a.order);
+  .filter((post) => !post.draft)
+  .sort((a, b) => {
+    const dateDifference = Date.parse(b.published) - Date.parse(a.published);
+    if (!Number.isNaN(dateDifference) && dateDifference !== 0) return dateDifference;
+    return b.order - a.order;
+  });
 
 export function getPostBySlug(slug) {
   return posts.find((post) => post.slug === slug);

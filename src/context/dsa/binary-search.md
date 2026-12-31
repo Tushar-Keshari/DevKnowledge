@@ -3,9 +3,10 @@ slug: binary-search
 title: Binary Search
 category: Algorithms · Searching
 description: Understand the algorithm, visualize the search process, and compare implementations in Java and Python.
-updated: Updated Dec 28, 2026 · 6 min read
+updated: Updated Dec 4, 2026 · 6 min read
 author: Tushar Keshari
 order: 1
+draft: true
 ---
 
 Binary search is an efficient algorithm for finding a target value in a **sorted** collection. Instead of checking every element, it repeatedly divides the search interval in half.

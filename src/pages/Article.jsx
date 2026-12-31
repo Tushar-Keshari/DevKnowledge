@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import MarkdownRenderer from "../components/MarkdownRenderer";
 import { getPostBySlug } from "../posts";
@@ -6,11 +5,6 @@ import { getPostBySlug } from "../posts";
 function Article() {
   const { slug } = useParams();
   const post = getPostBySlug(slug);
-
-  useEffect(() => {
-    const theme = localStorage.getItem("theme") || "dark";
-    document.documentElement.classList.toggle("dark", theme === "dark");
-  }, []);
 
   if (!post) {
     return <Navigate to="/posts" replace />;
@@ -43,8 +37,11 @@ function Article() {
         </section>
 
         <div className="grid items-start gap-8 lg:grid-cols-[215px_minmax(0,820px)]">
-          <aside className="hidden lg:block" aria-label="On this page">
-            <div className="sticky top-24 flex flex-col border-l border-slate-200 pl-4 dark:border-white/10">
+          <aside
+            className="sticky top-24 hidden max-h-[calc(100vh-7rem)] self-start overflow-y-auto pr-2 lg:block"
+            aria-label="On this page"
+          >
+            <div className="flex flex-col border-l border-slate-200 pl-4 dark:border-white/10">
               <h2 className="mb-3 text-xs font-extrabold uppercase tracking-widest text-slate-500">Contents</h2>
               {post.contents.map(([label, href], index) => (
                 <a
